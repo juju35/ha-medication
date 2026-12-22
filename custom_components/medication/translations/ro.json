@@ -1,0 +1,289 @@
+{
+  "title": "Medicamente",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Cine îl ia?",
+        "description": "O intrare pentru fiecare persoană sau animal. Medicamentele se adaugă apoi, pe pagina integrării.",
+        "data": {
+          "name": "Nume",
+          "kind": "Persoană sau animal",
+          "grace": "Ratată după"
+        },
+        "data_description": {
+          "grace": "Cât timp după ora ei o doză se consideră ratată."
+        }
+      },
+      "reconfigure": {
+        "title": "Modifică această persoană",
+        "data": {
+          "name": "Nume",
+          "kind": "Persoană sau animal",
+          "grace": "Ratată după"
+        },
+        "data_description": {
+          "grace": "Cât timp după ora ei o doză se consideră ratată."
+        }
+      }
+    },
+    "error": {
+      "no_name": "Introduceți un nume.",
+      "name_exists": "Acest nume este deja folosit."
+    },
+    "abort": {
+      "reconfigure_successful": "Modificări salvate."
+    }
+  },
+  "config_subentries": {
+    "medicine": {
+      "entry_type": "Medicament",
+      "initiate_flow": {
+        "user": "Adaugă un medicament",
+        "reconfigure": "Modifică medicamentul"
+      },
+      "step": {
+        "user": {
+          "title": "Adaugă un medicament",
+          "description": "Copiați rețeta sau prospectul: integrarea amintește și înregistrează, nu verifică dozele.",
+          "data": {
+            "name": "Medicament",
+            "form": "Formă",
+            "dose": "Doză",
+            "times": "Ore",
+            "days": "Zile",
+            "note": "Notă",
+            "start": "Prima zi",
+            "end": "Ultima zi",
+            "amount": "Scăzut din stoc de fiecare dată",
+            "box": "Cantitate pe cutie",
+            "low_days": "Stoc redus sub (zile)",
+            "stock": "Cantitatea din stoc acum"
+          },
+          "data_description": {
+            "dose": "Așa cum apare pe card, de exemplu: 1 comprimat.",
+            "times": "O oră pe rând, de exemplu 08:00.",
+            "note": "De exemplu: la masă.",
+            "stock": "Lăsați gol pentru a nu urmări stocul."
+          }
+        },
+        "reconfigure": {
+          "title": "Modifică medicamentul",
+          "data": {
+            "name": "Medicament",
+            "form": "Formă",
+            "dose": "Doză",
+            "times": "Ore",
+            "days": "Zile",
+            "note": "Notă",
+            "start": "Prima zi",
+            "end": "Ultima zi",
+            "amount": "Scăzut din stoc de fiecare dată",
+            "box": "Cantitate pe cutie",
+            "low_days": "Stoc redus sub (zile)",
+            "paused": "În pauză"
+          },
+          "data_description": {
+            "dose": "Așa cum apare pe card, de exemplu: 1 comprimat.",
+            "times": "O oră pe rând, de exemplu 08:00.",
+            "note": "De exemplu: la masă.",
+            "paused": "Nu se așteaptă nicio doză cât timp medicamentul este în pauză."
+          }
+        }
+      },
+      "error": {
+        "no_name": "Introduceți un nume.",
+        "name_exists": "Acest nume este deja folosit.",
+        "bad_time": "Introduceți ore precum 08:00.",
+        "no_day": "Alegeți cel puțin o zi.",
+        "end_before_start": "Ultima zi este înaintea primei."
+      },
+      "abort": {
+        "reconfigure_successful": "Modificări salvate."
+      }
+    }
+  },
+  "selector": {
+    "kind": {
+      "options": {
+        "person": "Persoană",
+        "pet": "Animal"
+      }
+    },
+    "form": {
+      "options": {
+        "tablet": "Comprimat",
+        "capsule": "Capsulă",
+        "drops": "Picături",
+        "syrup": "Sirop",
+        "injection": "Injecție",
+        "inhaler": "Inhalator",
+        "patch": "Plasture",
+        "cream": "Cremă",
+        "other": "Altul"
+      }
+    },
+    "days": {
+      "options": {
+        "mon": "Luni",
+        "tue": "Marți",
+        "wed": "Miercuri",
+        "thu": "Joi",
+        "fri": "Vineri",
+        "sat": "Sâmbătă",
+        "sun": "Duminică"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "take": {
+        "name": "{medicine} luat"
+      }
+    },
+    "number": {
+      "stock": {
+        "name": "Stoc {medicine}"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Stare",
+        "state": {
+          "missed": "Ratată",
+          "due": "De luat",
+          "upcoming": "Mai târziu azi",
+          "done": "Tot luat",
+          "nothing": "Nimic azi"
+        }
+      },
+      "next_dose": {
+        "name": "Următoarea doză"
+      },
+      "taken_today": {
+        "name": "Luate azi"
+      },
+      "adherence": {
+        "name": "Luate în 30 de zile"
+      },
+      "days_left": {
+        "name": "Zile rămase de {medicine}"
+      }
+    }
+  },
+  "exceptions": {
+    "no_person": {
+      "message": "Nimeni nu se numește {person}."
+    },
+    "no_medicine": {
+      "message": "Niciun medicament nu se numește {medicine}."
+    },
+    "several_medicines": {
+      "message": "Mai multe persoane au {medicine}: adăugați persoana."
+    },
+    "no_dose": {
+      "message": "Nicio doză de {medicine} de înregistrat la acea oră."
+    },
+    "already_taken": {
+      "message": "Această doză de {medicine} este deja înregistrată ca luată."
+    },
+    "nothing_recorded": {
+      "message": "Nimic nu este înregistrat pentru {medicine} la acea oră."
+    },
+    "in_future": {
+      "message": "Ora la care a fost luat {medicine} nu poate fi în viitor."
+    },
+    "no_box": {
+      "message": "Setați cantitatea pe cutie pentru {medicine} sau dați o cantitate."
+    }
+  },
+  "services": {
+    "take": {
+      "name": "Ia",
+      "description": "Înregistrează o doză ca luată și o scade din stoc.",
+      "fields": {
+        "medicine": {
+          "name": "Medicament",
+          "description": "Numele lui."
+        },
+        "person": {
+          "name": "Persoană",
+          "description": "Necesar doar când mai multe persoane au un medicament cu acest nume."
+        },
+        "date": {
+          "name": "Dată",
+          "description": "Ziua dozei. Implicit azi."
+        },
+        "time": {
+          "name": "Ora",
+          "description": "Ora planificată a dozei. Implicit prima rămasă de luat."
+        },
+        "taken_at": {
+          "name": "Luat la",
+          "description": "Când a fost luat cu adevărat. Implicit acum."
+        }
+      }
+    },
+    "skip": {
+      "name": "Sari peste",
+      "description": "Înregistrează o doză ca sărită intenționat.",
+      "fields": {
+        "medicine": {
+          "name": "Medicament",
+          "description": "Numele lui."
+        },
+        "person": {
+          "name": "Persoană",
+          "description": "Necesar doar când mai multe persoane au un medicament cu acest nume."
+        },
+        "date": {
+          "name": "Dată",
+          "description": "Ziua dozei. Implicit azi."
+        },
+        "time": {
+          "name": "Ora",
+          "description": "Ora planificată a dozei. Implicit prima rămasă de luat."
+        }
+      }
+    },
+    "undo": {
+      "name": "Anulează",
+      "description": "Uită ce s-a înregistrat pentru o doză și redă stocul.",
+      "fields": {
+        "medicine": {
+          "name": "Medicament",
+          "description": "Numele lui."
+        },
+        "person": {
+          "name": "Persoană",
+          "description": "Necesar doar când mai multe persoane au un medicament cu acest nume."
+        },
+        "date": {
+          "name": "Dată",
+          "description": "Ziua dozei. Implicit azi."
+        },
+        "time": {
+          "name": "Ora",
+          "description": "Ora planificată a dozei. Implicit ultima înregistrată."
+        }
+      }
+    },
+    "refill": {
+      "name": "Completează",
+      "description": "Adaugă o cutie în stoc.",
+      "fields": {
+        "medicine": {
+          "name": "Medicament",
+          "description": "Numele lui."
+        },
+        "person": {
+          "name": "Persoană",
+          "description": "Necesar doar când mai multe persoane au un medicament cu acest nume."
+        },
+        "quantity": {
+          "name": "Cantitate",
+          "description": "Ce se adaugă. Implicit cantitatea pe cutie."
+        }
+      }
+    }
+  }
+}

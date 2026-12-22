@@ -1,0 +1,289 @@
+{
+  "title": "Zāles",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Kas tās lieto?",
+        "description": "Viens ieraksts katrai personai vai mājdzīvniekam. Zāles pievieno pēc tam, integrācijas lapā.",
+        "data": {
+          "name": "Vārds",
+          "kind": "Persona vai mājdzīvnieks",
+          "grace": "Izlaists pēc"
+        },
+        "data_description": {
+          "grace": "Cik ilgi pēc sava laika deva skaitās izlaista."
+        }
+      },
+      "reconfigure": {
+        "title": "Mainīt šo personu",
+        "data": {
+          "name": "Vārds",
+          "kind": "Persona vai mājdzīvnieks",
+          "grace": "Izlaists pēc"
+        },
+        "data_description": {
+          "grace": "Cik ilgi pēc sava laika deva skaitās izlaista."
+        }
+      }
+    },
+    "error": {
+      "no_name": "Ievadiet vārdu.",
+      "name_exists": "Šis vārds jau tiek lietots."
+    },
+    "abort": {
+      "reconfigure_successful": "Izmaiņas saglabātas."
+    }
+  },
+  "config_subentries": {
+    "medicine": {
+      "entry_type": "Zāles",
+      "initiate_flow": {
+        "user": "Pievienot zāles",
+        "reconfigure": "Mainīt zāles"
+      },
+      "step": {
+        "user": {
+          "title": "Pievienot zāles",
+          "description": "Pārrakstiet recepti vai lietošanas instrukciju: integrācija atgādina un pieraksta, devas tā nepārbauda.",
+          "data": {
+            "name": "Zāles",
+            "form": "Forma",
+            "dose": "Deva",
+            "times": "Laiki",
+            "days": "Dienas",
+            "note": "Piezīme",
+            "start": "Pirmā diena",
+            "end": "Pēdējā diena",
+            "amount": "Katru reizi atņem no krājuma",
+            "box": "Daudzums kastītē",
+            "low_days": "Mazs krājums zem (dienām)",
+            "stock": "Daudzums krājumā tagad"
+          },
+          "data_description": {
+            "dose": "Tā, kā rakstīts kartītē, piemēram: 1 tablete.",
+            "times": "Viens laiks rindā, piemēram, 08:00.",
+            "note": "Piemēram: ēšanas laikā.",
+            "stock": "Atstājiet tukšu, lai krājumam nesekotu."
+          }
+        },
+        "reconfigure": {
+          "title": "Mainīt zāles",
+          "data": {
+            "name": "Zāles",
+            "form": "Forma",
+            "dose": "Deva",
+            "times": "Laiki",
+            "days": "Dienas",
+            "note": "Piezīme",
+            "start": "Pirmā diena",
+            "end": "Pēdējā diena",
+            "amount": "Katru reizi atņem no krājuma",
+            "box": "Daudzums kastītē",
+            "low_days": "Mazs krājums zem (dienām)",
+            "paused": "Apturēts"
+          },
+          "data_description": {
+            "dose": "Tā, kā rakstīts kartītē, piemēram: 1 tablete.",
+            "times": "Viens laiks rindā, piemēram, 08:00.",
+            "note": "Piemēram: ēšanas laikā.",
+            "paused": "Kamēr zāles ir apturētas, neviena deva netiek gaidīta."
+          }
+        }
+      },
+      "error": {
+        "no_name": "Ievadiet vārdu.",
+        "name_exists": "Šis vārds jau tiek lietots.",
+        "bad_time": "Ievadiet laikus kā 08:00.",
+        "no_day": "Izvēlieties vismaz vienu dienu.",
+        "end_before_start": "Pēdējā diena ir pirms pirmās."
+      },
+      "abort": {
+        "reconfigure_successful": "Izmaiņas saglabātas."
+      }
+    }
+  },
+  "selector": {
+    "kind": {
+      "options": {
+        "person": "Persona",
+        "pet": "Mājdzīvnieks"
+      }
+    },
+    "form": {
+      "options": {
+        "tablet": "Tablete",
+        "capsule": "Kapsula",
+        "drops": "Pilieni",
+        "syrup": "Sīrups",
+        "injection": "Injekcija",
+        "inhaler": "Inhalators",
+        "patch": "Plāksteris",
+        "cream": "Krēms",
+        "other": "Cits"
+      }
+    },
+    "days": {
+      "options": {
+        "mon": "Pirmdiena",
+        "tue": "Otrdiena",
+        "wed": "Trešdiena",
+        "thu": "Ceturtdiena",
+        "fri": "Piektdiena",
+        "sat": "Sestdiena",
+        "sun": "Svētdiena"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "take": {
+        "name": "{medicine} lietots"
+      }
+    },
+    "number": {
+      "stock": {
+        "name": "{medicine} krājums"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Stāvoklis",
+        "state": {
+          "missed": "Izlaists",
+          "due": "Jālieto",
+          "upcoming": "Vēlāk šodien",
+          "done": "Viss lietots",
+          "nothing": "Šodien nekas"
+        }
+      },
+      "next_dose": {
+        "name": "Nākamā deva"
+      },
+      "taken_today": {
+        "name": "Lietots šodien"
+      },
+      "adherence": {
+        "name": "Lietots 30 dienās"
+      },
+      "days_left": {
+        "name": "{medicine} atlikušās dienas"
+      }
+    }
+  },
+  "exceptions": {
+    "no_person": {
+      "message": "Nevienu nesauc {person}."
+    },
+    "no_medicine": {
+      "message": "Nav zāļu ar nosaukumu {medicine}."
+    },
+    "several_medicines": {
+      "message": "{medicine} ir vairākām personām: norādiet personu."
+    },
+    "no_dose": {
+      "message": "Šajā laikā nav {medicine} devas, ko pierakstīt."
+    },
+    "already_taken": {
+      "message": "Šī {medicine} deva jau ir pierakstīta kā lietota."
+    },
+    "nothing_recorded": {
+      "message": "Šajā laikā {medicine} nekas nav pierakstīts."
+    },
+    "in_future": {
+      "message": "{medicine} lietošanas laiks nevar būt nākotnē."
+    },
+    "no_box": {
+      "message": "Iestatiet {medicine} daudzumu kastītē vai norādiet daudzumu."
+    }
+  },
+  "services": {
+    "take": {
+      "name": "Lietot",
+      "description": "Pieraksta devu kā lietotu un atņem to no krājuma.",
+      "fields": {
+        "medicine": {
+          "name": "Zāles",
+          "description": "To nosaukums."
+        },
+        "person": {
+          "name": "Persona",
+          "description": "Vajadzīgs tikai tad, ja zāles ar šo nosaukumu ir vairākām personām."
+        },
+        "date": {
+          "name": "Datums",
+          "description": "Devas diena. Pēc noklusējuma šodien."
+        },
+        "time": {
+          "name": "Laiks",
+          "description": "Devas plānotais laiks. Pēc noklusējuma pirmā vēl nelietotā."
+        },
+        "taken_at": {
+          "name": "Lietots plkst.",
+          "description": "Kad tās tiešām lietotas. Pēc noklusējuma tagad."
+        }
+      }
+    },
+    "skip": {
+      "name": "Izlaist",
+      "description": "Pieraksta devu kā apzināti izlaistu.",
+      "fields": {
+        "medicine": {
+          "name": "Zāles",
+          "description": "To nosaukums."
+        },
+        "person": {
+          "name": "Persona",
+          "description": "Vajadzīgs tikai tad, ja zāles ar šo nosaukumu ir vairākām personām."
+        },
+        "date": {
+          "name": "Datums",
+          "description": "Devas diena. Pēc noklusējuma šodien."
+        },
+        "time": {
+          "name": "Laiks",
+          "description": "Devas plānotais laiks. Pēc noklusējuma pirmā vēl nelietotā."
+        }
+      }
+    },
+    "undo": {
+      "name": "Atsaukt",
+      "description": "Aizmirst par devu pierakstīto un atdod krājumu.",
+      "fields": {
+        "medicine": {
+          "name": "Zāles",
+          "description": "To nosaukums."
+        },
+        "person": {
+          "name": "Persona",
+          "description": "Vajadzīgs tikai tad, ja zāles ar šo nosaukumu ir vairākām personām."
+        },
+        "date": {
+          "name": "Datums",
+          "description": "Devas diena. Pēc noklusējuma šodien."
+        },
+        "time": {
+          "name": "Laiks",
+          "description": "Devas plānotais laiks. Pēc noklusējuma pēdējā pierakstītā."
+        }
+      }
+    },
+    "refill": {
+      "name": "Papildināt",
+      "description": "Pievieno krājumam kastīti.",
+      "fields": {
+        "medicine": {
+          "name": "Zāles",
+          "description": "To nosaukums."
+        },
+        "person": {
+          "name": "Persona",
+          "description": "Vajadzīgs tikai tad, ja zāles ar šo nosaukumu ir vairākām personām."
+        },
+        "quantity": {
+          "name": "Daudzums",
+          "description": "Cik pievienot. Pēc noklusējuma daudzums kastītē."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "title": "Medication",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Who takes it?",
+        "description": "One entry per person or pet. The medicines are added next, on the integration's page.",
+        "data": { "name": "Name", "kind": "Person or pet", "grace": "Missed after" },
+        "data_description": { "grace": "How long after its time a dose counts as missed." }
+      },
+      "reconfigure": {
+        "title": "Change this person",
+        "data": { "name": "Name", "kind": "Person or pet", "grace": "Missed after" },
+        "data_description": { "grace": "How long after its time a dose counts as missed." }
+      }
+    },
+    "error": { "no_name": "Enter a name.", "name_exists": "This name is already used." },
+    "abort": { "reconfigure_successful": "Changes saved." }
+  },
+  "config_subentries": {
+    "medicine": {
+      "entry_type": "Medicine",
+      "initiate_flow": { "user": "Add a medicine", "reconfigure": "Change the medicine" },
+      "step": {
+        "user": {
+          "title": "Add a medicine",
+          "description": "Copy the prescription or the leaflet: the integration reminds and records, it does not check doses.",
+          "data": { "name": "Medicine", "form": "Form", "dose": "Dose", "times": "Times", "days": "Days", "note": "Note", "start": "First day", "end": "Last day", "amount": "Used from the stock each time", "box": "Quantity in a box", "low_days": "Low stock under (days)", "stock": "Quantity in stock now" },
+          "data_description": { "dose": "As it reads on the card, for example: 1 tablet.", "times": "One time per line, for example 08:00.", "note": "For example: with the meal.", "stock": "Leave empty not to follow the stock." }
+        },
+        "reconfigure": {
+          "title": "Change the medicine",
+          "data": { "name": "Medicine", "form": "Form", "dose": "Dose", "times": "Times", "days": "Days", "note": "Note", "start": "First day", "end": "Last day", "amount": "Used from the stock each time", "box": "Quantity in a box", "low_days": "Low stock under (days)", "paused": "Paused" },
+          "data_description": { "dose": "As it reads on the card, for example: 1 tablet.", "times": "One time per line, for example 08:00.", "note": "For example: with the meal.", "paused": "No dose is expected while the medicine is paused." }
+        }
+      },
+      "error": { "no_name": "Enter a name.", "name_exists": "This name is already used.", "bad_time": "Enter times like 08:00.", "no_day": "Pick at least one day.", "end_before_start": "The last day is before the first one." },
+      "abort": { "reconfigure_successful": "Changes saved." }
+    }
+  },
+  "selector": {
+    "kind": { "options": { "person": "Person", "pet": "Pet" } },
+    "form": { "options": { "tablet": "Tablet", "capsule": "Capsule", "drops": "Drops", "syrup": "Syrup", "injection": "Injection", "inhaler": "Inhaler", "patch": "Patch", "cream": "Cream", "other": "Other" } },
+    "days": { "options": { "mon": "Monday", "tue": "Tuesday", "wed": "Wednesday", "thu": "Thursday", "fri": "Friday", "sat": "Saturday", "sun": "Sunday" } }
+  },
+  "entity": {
+    "button": { "take": { "name": "{medicine} taken" } },
+    "number": { "stock": { "name": "{medicine} stock" } },
+    "sensor": {
+      "status": { "name": "Status", "state": { "missed": "Missed", "due": "To take", "upcoming": "Later today", "done": "All taken", "nothing": "Nothing today" } },
+      "next_dose": { "name": "Next dose" },
+      "taken_today": { "name": "Taken today" },
+      "adherence": { "name": "Taken over 30 days" },
+      "days_left": { "name": "{medicine} days left" }
+    }
+  },
+  "exceptions": {
+    "no_person": { "message": "Nobody is called {person}." },
+    "no_medicine": { "message": "No medicine is called {medicine}." },
+    "several_medicines": { "message": "Several people have {medicine}: add the person." },
+    "no_dose": { "message": "No dose of {medicine} to record at that time." },
+    "already_taken": { "message": "This dose of {medicine} is already recorded as taken." },
+    "nothing_recorded": { "message": "Nothing is recorded for {medicine} at that time." },
+    "in_future": { "message": "The time {medicine} was taken cannot be in the future." },
+    "no_box": { "message": "Set the quantity in a box of {medicine}, or give a quantity." }
+  },
+  "services": {
+    "take": {
+      "name": "Take",
+      "description": "Records a dose as taken and counts it from the stock.",
+      "fields": {
+        "medicine": { "name": "Medicine", "description": "Its name." },
+        "person": { "name": "Person", "description": "Only needed when several people have a medicine of that name." },
+        "date": { "name": "Date", "description": "The day of the dose. Today by default." },
+        "time": { "name": "Time", "description": "The planned time of the dose. The first dose still to take by default." },
+        "taken_at": { "name": "Taken at", "description": "When it was really taken. Now by default." }
+      }
+    },
+    "skip": {
+      "name": "Skip",
+      "description": "Records a dose as skipped on purpose.",
+      "fields": {
+        "medicine": { "name": "Medicine", "description": "Its name." },
+        "person": { "name": "Person", "description": "Only needed when several people have a medicine of that name." },
+        "date": { "name": "Date", "description": "The day of the dose. Today by default." },
+        "time": { "name": "Time", "description": "The planned time of the dose. The first dose still to take by default." }
+      }
+    },
+    "undo": {
+      "name": "Undo",
+      "description": "Forgets what was recorded for a dose and gives the stock back.",
+      "fields": {
+        "medicine": { "name": "Medicine", "description": "Its name." },
+        "person": { "name": "Person", "description": "Only needed when several people have a medicine of that name." },
+        "date": { "name": "Date", "description": "The day of the dose. Today by default." },
+        "time": { "name": "Time", "description": "The planned time of the dose. The last one recorded by default." }
+      }
+    },
+    "refill": {
+      "name": "Refill",
+      "description": "Adds a box to the stock.",
+      "fields": {
+        "medicine": { "name": "Medicine", "description": "Its name." },
+        "person": { "name": "Person", "description": "Only needed when several people have a medicine of that name." },
+        "quantity": { "name": "Quantity", "description": "What is added. The quantity in a box by default." }
+      }
+    }
+  }
+}

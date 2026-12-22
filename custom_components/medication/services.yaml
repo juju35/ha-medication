@@ -1,0 +1,72 @@
+take:
+  fields:
+    medicine:
+      required: true
+      example: Vitamin D
+      selector:
+        text:
+    person:
+      example: Alex
+      selector:
+        text:
+    date:
+      selector:
+        date:
+    time:
+      selector:
+        time:
+    taken_at:
+      selector:
+        datetime:
+skip:
+  fields:
+    medicine:
+      required: true
+      example: Vitamin D
+      selector:
+        text:
+    person:
+      example: Alex
+      selector:
+        text:
+    date:
+      selector:
+        date:
+    time:
+      selector:
+        time:
+undo:
+  fields:
+    medicine:
+      required: true
+      example: Vitamin D
+      selector:
+        text:
+    person:
+      example: Alex
+      selector:
+        text:
+    date:
+      selector:
+        date:
+    time:
+      selector:
+        time:
+refill:
+  fields:
+    medicine:
+      required: true
+      example: Vitamin D
+      selector:
+        text:
+    person:
+      example: Alex
+      selector:
+        text:
+    quantity:
+      selector:
+        number:
+          min: 0.25
+          max: 10000
+          step: 0.25
+          mode: box

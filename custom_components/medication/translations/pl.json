@@ -1,0 +1,289 @@
+{
+  "title": "Leki",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Kto go bierze?",
+        "description": "Jeden wpis na osobę lub zwierzę. Leki dodaje się potem, na stronie integracji.",
+        "data": {
+          "name": "Nazwa",
+          "kind": "Osoba lub zwierzę",
+          "grace": "Pominięte po"
+        },
+        "data_description": {
+          "grace": "Ile czasu po swojej godzinie dawka liczy się jako pominięta."
+        }
+      },
+      "reconfigure": {
+        "title": "Zmień tę osobę",
+        "data": {
+          "name": "Nazwa",
+          "kind": "Osoba lub zwierzę",
+          "grace": "Pominięte po"
+        },
+        "data_description": {
+          "grace": "Ile czasu po swojej godzinie dawka liczy się jako pominięta."
+        }
+      }
+    },
+    "error": {
+      "no_name": "Wpisz nazwę.",
+      "name_exists": "Ta nazwa jest już używana."
+    },
+    "abort": {
+      "reconfigure_successful": "Zmiany zapisane."
+    }
+  },
+  "config_subentries": {
+    "medicine": {
+      "entry_type": "Lek",
+      "initiate_flow": {
+        "user": "Dodaj lek",
+        "reconfigure": "Zmień lek"
+      },
+      "step": {
+        "user": {
+          "title": "Dodaj lek",
+          "description": "Przepisz receptę lub ulotkę: integracja przypomina i zapisuje, nie sprawdza dawek.",
+          "data": {
+            "name": "Lek",
+            "form": "Postać",
+            "dose": "Dawka",
+            "times": "Godziny",
+            "days": "Dni",
+            "note": "Uwaga",
+            "start": "Pierwszy dzień",
+            "end": "Ostatni dzień",
+            "amount": "Zużycie zapasu przy każdej dawce",
+            "box": "Ilość w opakowaniu",
+            "low_days": "Niski zapas poniżej (dni)",
+            "stock": "Obecna ilość w zapasie"
+          },
+          "data_description": {
+            "dose": "Tak jak na karcie, na przykład: 1 tabletka.",
+            "times": "Jedna godzina w wierszu, na przykład 08:00.",
+            "note": "Na przykład: podczas posiłku.",
+            "stock": "Zostaw puste, aby nie śledzić zapasu."
+          }
+        },
+        "reconfigure": {
+          "title": "Zmień lek",
+          "data": {
+            "name": "Lek",
+            "form": "Postać",
+            "dose": "Dawka",
+            "times": "Godziny",
+            "days": "Dni",
+            "note": "Uwaga",
+            "start": "Pierwszy dzień",
+            "end": "Ostatni dzień",
+            "amount": "Zużycie zapasu przy każdej dawce",
+            "box": "Ilość w opakowaniu",
+            "low_days": "Niski zapas poniżej (dni)",
+            "paused": "Wstrzymany"
+          },
+          "data_description": {
+            "dose": "Tak jak na karcie, na przykład: 1 tabletka.",
+            "times": "Jedna godzina w wierszu, na przykład 08:00.",
+            "note": "Na przykład: podczas posiłku.",
+            "paused": "Gdy lek jest wstrzymany, żadna dawka nie jest oczekiwana."
+          }
+        }
+      },
+      "error": {
+        "no_name": "Wpisz nazwę.",
+        "name_exists": "Ta nazwa jest już używana.",
+        "bad_time": "Wpisz godziny takie jak 08:00.",
+        "no_day": "Wybierz co najmniej jeden dzień.",
+        "end_before_start": "Ostatni dzień jest przed pierwszym."
+      },
+      "abort": {
+        "reconfigure_successful": "Zmiany zapisane."
+      }
+    }
+  },
+  "selector": {
+    "kind": {
+      "options": {
+        "person": "Osoba",
+        "pet": "Zwierzę"
+      }
+    },
+    "form": {
+      "options": {
+        "tablet": "Tabletka",
+        "capsule": "Kapsułka",
+        "drops": "Krople",
+        "syrup": "Syrop",
+        "injection": "Zastrzyk",
+        "inhaler": "Inhalator",
+        "patch": "Plaster",
+        "cream": "Krem",
+        "other": "Inne"
+      }
+    },
+    "days": {
+      "options": {
+        "mon": "Poniedziałek",
+        "tue": "Wtorek",
+        "wed": "Środa",
+        "thu": "Czwartek",
+        "fri": "Piątek",
+        "sat": "Sobota",
+        "sun": "Niedziela"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "take": {
+        "name": "{medicine} wzięte"
+      }
+    },
+    "number": {
+      "stock": {
+        "name": "{medicine} zapas"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Stan",
+        "state": {
+          "missed": "Pominięte",
+          "due": "Do wzięcia",
+          "upcoming": "Później dzisiaj",
+          "done": "Wszystko wzięte",
+          "nothing": "Dziś nic"
+        }
+      },
+      "next_dose": {
+        "name": "Następna dawka"
+      },
+      "taken_today": {
+        "name": "Wzięte dzisiaj"
+      },
+      "adherence": {
+        "name": "Wzięte w 30 dni"
+      },
+      "days_left": {
+        "name": "{medicine} pozostałe dni"
+      }
+    }
+  },
+  "exceptions": {
+    "no_person": {
+      "message": "Nikt nie nazywa się {person}."
+    },
+    "no_medicine": {
+      "message": "Żaden lek nie nazywa się {medicine}."
+    },
+    "several_medicines": {
+      "message": "Kilka osób ma {medicine}: podaj osobę."
+    },
+    "no_dose": {
+      "message": "Brak dawki {medicine} do zapisania o tej godzinie."
+    },
+    "already_taken": {
+      "message": "Ta dawka {medicine} jest już zapisana jako wzięta."
+    },
+    "nothing_recorded": {
+      "message": "O tej godzinie nic nie zapisano dla {medicine}."
+    },
+    "in_future": {
+      "message": "Czas wzięcia {medicine} nie może być w przyszłości."
+    },
+    "no_box": {
+      "message": "Ustaw ilość w opakowaniu {medicine} albo podaj ilość."
+    }
+  },
+  "services": {
+    "take": {
+      "name": "Weź",
+      "description": "Zapisuje dawkę jako wziętą i odejmuje ją z zapasu.",
+      "fields": {
+        "medicine": {
+          "name": "Lek",
+          "description": "Jego nazwa."
+        },
+        "person": {
+          "name": "Osoba",
+          "description": "Potrzebne tylko, gdy kilka osób ma lek o tej nazwie."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Dzień dawki. Domyślnie dzisiaj."
+        },
+        "time": {
+          "name": "Godzina",
+          "description": "Planowana godzina dawki. Domyślnie pierwsza jeszcze niewzięta."
+        },
+        "taken_at": {
+          "name": "Wzięte o",
+          "description": "Kiedy naprawdę wzięto. Domyślnie teraz."
+        }
+      }
+    },
+    "skip": {
+      "name": "Opuść",
+      "description": "Zapisuje dawkę jako celowo opuszczoną.",
+      "fields": {
+        "medicine": {
+          "name": "Lek",
+          "description": "Jego nazwa."
+        },
+        "person": {
+          "name": "Osoba",
+          "description": "Potrzebne tylko, gdy kilka osób ma lek o tej nazwie."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Dzień dawki. Domyślnie dzisiaj."
+        },
+        "time": {
+          "name": "Godzina",
+          "description": "Planowana godzina dawki. Domyślnie pierwsza jeszcze niewzięta."
+        }
+      }
+    },
+    "undo": {
+      "name": "Cofnij",
+      "description": "Usuwa zapis dawki i przywraca zapas.",
+      "fields": {
+        "medicine": {
+          "name": "Lek",
+          "description": "Jego nazwa."
+        },
+        "person": {
+          "name": "Osoba",
+          "description": "Potrzebne tylko, gdy kilka osób ma lek o tej nazwie."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Dzień dawki. Domyślnie dzisiaj."
+        },
+        "time": {
+          "name": "Godzina",
+          "description": "Planowana godzina dawki. Domyślnie ostatnia zapisana."
+        }
+      }
+    },
+    "refill": {
+      "name": "Uzupełnij",
+      "description": "Dodaje opakowanie do zapasu.",
+      "fields": {
+        "medicine": {
+          "name": "Lek",
+          "description": "Jego nazwa."
+        },
+        "person": {
+          "name": "Osoba",
+          "description": "Potrzebne tylko, gdy kilka osób ma lek o tej nazwie."
+        },
+        "quantity": {
+          "name": "Ilość",
+          "description": "Co jest dodawane. Domyślnie ilość w opakowaniu."
+        }
+      }
+    }
+  }
+}

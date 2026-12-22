@@ -1,0 +1,23 @@
+{
+  "entity": {
+    "button": {
+      "take": { "default": "mdi:check-circle-outline" }
+    },
+    "number": {
+      "stock": { "default": "mdi:package-variant-closed" }
+    },
+    "sensor": {
+      "adherence": { "default": "mdi:chart-arc" },
+      "days_left": { "default": "mdi:calendar-clock" },
+      "next_dose": { "default": "mdi:pill" },
+      "status": { "default": "mdi:pill", "state": { "done": "mdi:check-circle", "missed": "mdi:alert-circle-outline" } },
+      "taken_today": { "default": "mdi:pill-multiple" }
+    }
+  },
+  "services": {
+    "refill": { "service": "mdi:package-variant-closed-plus" },
+    "skip": { "service": "mdi:debug-step-over" },
+    "take": { "service": "mdi:check" },
+    "undo": { "service": "mdi:undo" }
+  }
+}

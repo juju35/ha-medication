@@ -1,0 +1,13 @@
+# Changelog
+
+## 1.0.0 - 2026-12-22
+
+### Features
+- **Medication integration**: the medicines of each person or pet, with their times, days, note, treatment dates and a pause. Doses are due, taken, skipped or missed, and kept across restarts.
+- **Stock**: counted down at each dose, days left and end date from the schedule, low stock reported once.
+- **Entities** per person (status, next dose, taken today, share over 30 days) and per medicine (*taken* button, stock, days left); events `medication_due`, `medication_missed` and `medication_low_stock`; actions `take`, `skip`, `undo` and `refill`.
+- **Medication Card** (`custom:medication-card`): the next dose with its *Taken* button, the **week as a pillbox** whose compartments open to undo or correct a dose, the missed doses to check, the stock about to run out; rings for several people.
+- **Medication Mini Card** (`custom:medication-mini-card`): the dose to take or the day in figures, with a zoom to the full card.
+- **Names hidden** with `show_names: false`, for a screen everyone sees.
+- **Illustrated header**: a bathroom shelf over the week's pillbox; night with a dark theme.
+- 22 languages, visual editor for both cards, diagnostics without any name.

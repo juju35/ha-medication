@@ -1,0 +1,289 @@
+{
+  "title": "Medikamente",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Wer nimmt es?",
+        "description": "Ein Eintrag pro Person oder Haustier. Die Medikamente werden danach auf der Seite der Integration hinzugefügt.",
+        "data": {
+          "name": "Name",
+          "kind": "Person oder Haustier",
+          "grace": "Verpasst nach"
+        },
+        "data_description": {
+          "grace": "Wie lange nach ihrer Uhrzeit eine Einnahme als verpasst gilt."
+        }
+      },
+      "reconfigure": {
+        "title": "Diese Person ändern",
+        "data": {
+          "name": "Name",
+          "kind": "Person oder Haustier",
+          "grace": "Verpasst nach"
+        },
+        "data_description": {
+          "grace": "Wie lange nach ihrer Uhrzeit eine Einnahme als verpasst gilt."
+        }
+      }
+    },
+    "error": {
+      "no_name": "Gib einen Namen ein.",
+      "name_exists": "Dieser Name wird schon verwendet."
+    },
+    "abort": {
+      "reconfigure_successful": "Änderungen gespeichert."
+    }
+  },
+  "config_subentries": {
+    "medicine": {
+      "entry_type": "Medikament",
+      "initiate_flow": {
+        "user": "Medikament hinzufügen",
+        "reconfigure": "Medikament ändern"
+      },
+      "step": {
+        "user": {
+          "title": "Medikament hinzufügen",
+          "description": "Übernimm das Rezept oder die Packungsbeilage: Die Integration erinnert und zeichnet auf, sie prüft keine Dosierungen.",
+          "data": {
+            "name": "Medikament",
+            "form": "Form",
+            "dose": "Dosis",
+            "times": "Uhrzeiten",
+            "days": "Tage",
+            "note": "Notiz",
+            "start": "Erster Tag",
+            "end": "Letzter Tag",
+            "amount": "Je Einnahme vom Vorrat abgezogen",
+            "box": "Menge pro Packung",
+            "low_days": "Vorrat knapp unter (Tagen)",
+            "stock": "Aktuelle Menge im Vorrat"
+          },
+          "data_description": {
+            "dose": "So, wie es auf der Karte steht, zum Beispiel: 1 Tablette.",
+            "times": "Eine Uhrzeit pro Zeile, zum Beispiel 08:00.",
+            "note": "Zum Beispiel: zum Essen.",
+            "stock": "Leer lassen, um den Vorrat nicht zu verfolgen."
+          }
+        },
+        "reconfigure": {
+          "title": "Medikament ändern",
+          "data": {
+            "name": "Medikament",
+            "form": "Form",
+            "dose": "Dosis",
+            "times": "Uhrzeiten",
+            "days": "Tage",
+            "note": "Notiz",
+            "start": "Erster Tag",
+            "end": "Letzter Tag",
+            "amount": "Je Einnahme vom Vorrat abgezogen",
+            "box": "Menge pro Packung",
+            "low_days": "Vorrat knapp unter (Tagen)",
+            "paused": "Pausiert"
+          },
+          "data_description": {
+            "dose": "So, wie es auf der Karte steht, zum Beispiel: 1 Tablette.",
+            "times": "Eine Uhrzeit pro Zeile, zum Beispiel 08:00.",
+            "note": "Zum Beispiel: zum Essen.",
+            "paused": "Solange das Medikament pausiert ist, wird keine Einnahme erwartet."
+          }
+        }
+      },
+      "error": {
+        "no_name": "Gib einen Namen ein.",
+        "name_exists": "Dieser Name wird schon verwendet.",
+        "bad_time": "Gib Uhrzeiten wie 08:00 ein.",
+        "no_day": "Wähle mindestens einen Tag.",
+        "end_before_start": "Der letzte Tag liegt vor dem ersten."
+      },
+      "abort": {
+        "reconfigure_successful": "Änderungen gespeichert."
+      }
+    }
+  },
+  "selector": {
+    "kind": {
+      "options": {
+        "person": "Person",
+        "pet": "Haustier"
+      }
+    },
+    "form": {
+      "options": {
+        "tablet": "Tablette",
+        "capsule": "Kapsel",
+        "drops": "Tropfen",
+        "syrup": "Sirup",
+        "injection": "Injektion",
+        "inhaler": "Inhalator",
+        "patch": "Pflaster",
+        "cream": "Creme",
+        "other": "Sonstiges"
+      }
+    },
+    "days": {
+      "options": {
+        "mon": "Montag",
+        "tue": "Dienstag",
+        "wed": "Mittwoch",
+        "thu": "Donnerstag",
+        "fri": "Freitag",
+        "sat": "Samstag",
+        "sun": "Sonntag"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "take": {
+        "name": "{medicine} genommen"
+      }
+    },
+    "number": {
+      "stock": {
+        "name": "{medicine} Vorrat"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "missed": "Verpasst",
+          "due": "Einzunehmen",
+          "upcoming": "Später heute",
+          "done": "Alles genommen",
+          "nothing": "Heute nichts"
+        }
+      },
+      "next_dose": {
+        "name": "Nächste Einnahme"
+      },
+      "taken_today": {
+        "name": "Heute genommen"
+      },
+      "adherence": {
+        "name": "In 30 Tagen genommen"
+      },
+      "days_left": {
+        "name": "{medicine} verbleibende Tage"
+      }
+    }
+  },
+  "exceptions": {
+    "no_person": {
+      "message": "Niemand heißt {person}."
+    },
+    "no_medicine": {
+      "message": "Kein Medikament heißt {medicine}."
+    },
+    "several_medicines": {
+      "message": "Mehrere Personen haben {medicine}: Gib die Person an."
+    },
+    "no_dose": {
+      "message": "Keine Einnahme von {medicine} zu dieser Zeit zu erfassen."
+    },
+    "already_taken": {
+      "message": "Diese Einnahme von {medicine} ist bereits erfasst."
+    },
+    "nothing_recorded": {
+      "message": "Für {medicine} ist zu dieser Zeit nichts erfasst."
+    },
+    "in_future": {
+      "message": "Der Einnahmezeitpunkt von {medicine} darf nicht in der Zukunft liegen."
+    },
+    "no_box": {
+      "message": "Lege die Menge pro Packung für {medicine} fest oder gib eine Menge an."
+    }
+  },
+  "services": {
+    "take": {
+      "name": "Nehmen",
+      "description": "Erfasst eine Einnahme und zieht sie vom Vorrat ab.",
+      "fields": {
+        "medicine": {
+          "name": "Medikament",
+          "description": "Sein Name."
+        },
+        "person": {
+          "name": "Person",
+          "description": "Nur nötig, wenn mehrere Personen ein Medikament dieses Namens haben."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "Der Tag der Einnahme. Standardmäßig heute."
+        },
+        "time": {
+          "name": "Uhrzeit",
+          "description": "Die geplante Uhrzeit. Standardmäßig die erste noch offene Einnahme."
+        },
+        "taken_at": {
+          "name": "Genommen um",
+          "description": "Wann es wirklich genommen wurde. Standardmäßig jetzt."
+        }
+      }
+    },
+    "skip": {
+      "name": "Auslassen",
+      "description": "Erfasst eine Einnahme als absichtlich ausgelassen.",
+      "fields": {
+        "medicine": {
+          "name": "Medikament",
+          "description": "Sein Name."
+        },
+        "person": {
+          "name": "Person",
+          "description": "Nur nötig, wenn mehrere Personen ein Medikament dieses Namens haben."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "Der Tag der Einnahme. Standardmäßig heute."
+        },
+        "time": {
+          "name": "Uhrzeit",
+          "description": "Die geplante Uhrzeit. Standardmäßig die erste noch offene Einnahme."
+        }
+      }
+    },
+    "undo": {
+      "name": "Rückgängig",
+      "description": "Verwirft, was für eine Einnahme erfasst wurde, und gibt den Vorrat zurück.",
+      "fields": {
+        "medicine": {
+          "name": "Medikament",
+          "description": "Sein Name."
+        },
+        "person": {
+          "name": "Person",
+          "description": "Nur nötig, wenn mehrere Personen ein Medikament dieses Namens haben."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "Der Tag der Einnahme. Standardmäßig heute."
+        },
+        "time": {
+          "name": "Uhrzeit",
+          "description": "Die geplante Uhrzeit. Standardmäßig die zuletzt erfasste."
+        }
+      }
+    },
+    "refill": {
+      "name": "Nachfüllen",
+      "description": "Fügt dem Vorrat eine Packung hinzu.",
+      "fields": {
+        "medicine": {
+          "name": "Medikament",
+          "description": "Sein Name."
+        },
+        "person": {
+          "name": "Person",
+          "description": "Nur nötig, wenn mehrere Personen ein Medikament dieses Namens haben."
+        },
+        "quantity": {
+          "name": "Menge",
+          "description": "Was hinzugefügt wird. Standardmäßig die Menge pro Packung."
+        }
+      }
+    }
+  }
+}

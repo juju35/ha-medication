@@ -1,0 +1,289 @@
+{
+  "title": "Medicijnen",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Wie neemt het in?",
+        "description": "Eén item per persoon of huisdier. De medicijnen voeg je daarna toe op de pagina van de integratie.",
+        "data": {
+          "name": "Naam",
+          "kind": "Persoon of huisdier",
+          "grace": "Gemist na"
+        },
+        "data_description": {
+          "grace": "Hoe lang na zijn tijd een inname als gemist telt."
+        }
+      },
+      "reconfigure": {
+        "title": "Deze persoon wijzigen",
+        "data": {
+          "name": "Naam",
+          "kind": "Persoon of huisdier",
+          "grace": "Gemist na"
+        },
+        "data_description": {
+          "grace": "Hoe lang na zijn tijd een inname als gemist telt."
+        }
+      }
+    },
+    "error": {
+      "no_name": "Vul een naam in.",
+      "name_exists": "Deze naam is al in gebruik."
+    },
+    "abort": {
+      "reconfigure_successful": "Wijzigingen opgeslagen."
+    }
+  },
+  "config_subentries": {
+    "medicine": {
+      "entry_type": "Medicijn",
+      "initiate_flow": {
+        "user": "Medicijn toevoegen",
+        "reconfigure": "Medicijn wijzigen"
+      },
+      "step": {
+        "user": {
+          "title": "Medicijn toevoegen",
+          "description": "Neem het recept of de bijsluiter over: de integratie herinnert en registreert, ze controleert geen doseringen.",
+          "data": {
+            "name": "Medicijn",
+            "form": "Vorm",
+            "dose": "Dosis",
+            "times": "Tijden",
+            "days": "Dagen",
+            "note": "Notitie",
+            "start": "Eerste dag",
+            "end": "Laatste dag",
+            "amount": "Per inname van de voorraad af",
+            "box": "Aantal per doos",
+            "low_days": "Lage voorraad onder (dagen)",
+            "stock": "Aantal nu op voorraad"
+          },
+          "data_description": {
+            "dose": "Zoals het op de kaart staat, bijvoorbeeld: 1 tablet.",
+            "times": "Eén tijd per regel, bijvoorbeeld 08:00.",
+            "note": "Bijvoorbeeld: bij het eten.",
+            "stock": "Laat leeg om de voorraad niet te volgen."
+          }
+        },
+        "reconfigure": {
+          "title": "Medicijn wijzigen",
+          "data": {
+            "name": "Medicijn",
+            "form": "Vorm",
+            "dose": "Dosis",
+            "times": "Tijden",
+            "days": "Dagen",
+            "note": "Notitie",
+            "start": "Eerste dag",
+            "end": "Laatste dag",
+            "amount": "Per inname van de voorraad af",
+            "box": "Aantal per doos",
+            "low_days": "Lage voorraad onder (dagen)",
+            "paused": "Gepauzeerd"
+          },
+          "data_description": {
+            "dose": "Zoals het op de kaart staat, bijvoorbeeld: 1 tablet.",
+            "times": "Eén tijd per regel, bijvoorbeeld 08:00.",
+            "note": "Bijvoorbeeld: bij het eten.",
+            "paused": "Zolang het medicijn gepauzeerd is, wordt geen inname verwacht."
+          }
+        }
+      },
+      "error": {
+        "no_name": "Vul een naam in.",
+        "name_exists": "Deze naam is al in gebruik.",
+        "bad_time": "Vul tijden in zoals 08:00.",
+        "no_day": "Kies minstens één dag.",
+        "end_before_start": "De laatste dag ligt voor de eerste."
+      },
+      "abort": {
+        "reconfigure_successful": "Wijzigingen opgeslagen."
+      }
+    }
+  },
+  "selector": {
+    "kind": {
+      "options": {
+        "person": "Persoon",
+        "pet": "Huisdier"
+      }
+    },
+    "form": {
+      "options": {
+        "tablet": "Tablet",
+        "capsule": "Capsule",
+        "drops": "Druppels",
+        "syrup": "Siroop",
+        "injection": "Injectie",
+        "inhaler": "Inhalator",
+        "patch": "Pleister",
+        "cream": "Crème",
+        "other": "Anders"
+      }
+    },
+    "days": {
+      "options": {
+        "mon": "Maandag",
+        "tue": "Dinsdag",
+        "wed": "Woensdag",
+        "thu": "Donderdag",
+        "fri": "Vrijdag",
+        "sat": "Zaterdag",
+        "sun": "Zondag"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "take": {
+        "name": "{medicine} ingenomen"
+      }
+    },
+    "number": {
+      "stock": {
+        "name": "{medicine} voorraad"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "missed": "Gemist",
+          "due": "In te nemen",
+          "upcoming": "Later vandaag",
+          "done": "Alles ingenomen",
+          "nothing": "Niets vandaag"
+        }
+      },
+      "next_dose": {
+        "name": "Volgende inname"
+      },
+      "taken_today": {
+        "name": "Vandaag ingenomen"
+      },
+      "adherence": {
+        "name": "Ingenomen in 30 dagen"
+      },
+      "days_left": {
+        "name": "{medicine} resterende dagen"
+      }
+    }
+  },
+  "exceptions": {
+    "no_person": {
+      "message": "Niemand heet {person}."
+    },
+    "no_medicine": {
+      "message": "Geen medicijn heet {medicine}."
+    },
+    "several_medicines": {
+      "message": "Meerdere personen hebben {medicine}: voeg de persoon toe."
+    },
+    "no_dose": {
+      "message": "Geen inname van {medicine} te registreren op dat tijdstip."
+    },
+    "already_taken": {
+      "message": "Deze inname van {medicine} is al geregistreerd."
+    },
+    "nothing_recorded": {
+      "message": "Er is niets geregistreerd voor {medicine} op dat tijdstip."
+    },
+    "in_future": {
+      "message": "Het tijdstip waarop {medicine} is ingenomen mag niet in de toekomst liggen."
+    },
+    "no_box": {
+      "message": "Stel het aantal per doos van {medicine} in of geef een aantal op."
+    }
+  },
+  "services": {
+    "take": {
+      "name": "Innemen",
+      "description": "Registreert een inname en trekt die van de voorraad af.",
+      "fields": {
+        "medicine": {
+          "name": "Medicijn",
+          "description": "De naam ervan."
+        },
+        "person": {
+          "name": "Persoon",
+          "description": "Alleen nodig als meerdere personen een medicijn met die naam hebben."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "De dag van de inname. Standaard vandaag."
+        },
+        "time": {
+          "name": "Tijd",
+          "description": "De geplande tijd van de inname. Standaard de eerste die nog openstaat."
+        },
+        "taken_at": {
+          "name": "Ingenomen om",
+          "description": "Wanneer het echt is ingenomen. Standaard nu."
+        }
+      }
+    },
+    "skip": {
+      "name": "Overslaan",
+      "description": "Registreert een inname als bewust overgeslagen.",
+      "fields": {
+        "medicine": {
+          "name": "Medicijn",
+          "description": "De naam ervan."
+        },
+        "person": {
+          "name": "Persoon",
+          "description": "Alleen nodig als meerdere personen een medicijn met die naam hebben."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "De dag van de inname. Standaard vandaag."
+        },
+        "time": {
+          "name": "Tijd",
+          "description": "De geplande tijd van de inname. Standaard de eerste die nog openstaat."
+        }
+      }
+    },
+    "undo": {
+      "name": "Ongedaan maken",
+      "description": "Vergeet wat voor een inname is geregistreerd en geeft de voorraad terug.",
+      "fields": {
+        "medicine": {
+          "name": "Medicijn",
+          "description": "De naam ervan."
+        },
+        "person": {
+          "name": "Persoon",
+          "description": "Alleen nodig als meerdere personen een medicijn met die naam hebben."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "De dag van de inname. Standaard vandaag."
+        },
+        "time": {
+          "name": "Tijd",
+          "description": "De geplande tijd van de inname. Standaard de laatst geregistreerde."
+        }
+      }
+    },
+    "refill": {
+      "name": "Aanvullen",
+      "description": "Voegt een doos toe aan de voorraad.",
+      "fields": {
+        "medicine": {
+          "name": "Medicijn",
+          "description": "De naam ervan."
+        },
+        "person": {
+          "name": "Persoon",
+          "description": "Alleen nodig als meerdere personen een medicijn met die naam hebben."
+        },
+        "quantity": {
+          "name": "Aantal",
+          "description": "Wat wordt toegevoegd. Standaard het aantal per doos."
+        }
+      }
+    }
+  }
+}

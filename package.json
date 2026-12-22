@@ -1,0 +1,20 @@
+{
+  "name": "ha-medication",
+  "private": true,
+  "type": "module",
+  "description": "Tooling for the integration's frontend: assembles src/ into custom_components/medication/frontend/, splits its translations and renders the screenshots.",
+  "scripts": {
+    "build": "node scripts/build-frontend.mjs",
+    "pretest": "node scripts/build-frontend.mjs",
+    "test": "node --test test/*.test.mjs",
+    "split": "node scripts/build-frontend.mjs && node scripts/split-frontend.mjs",
+    "screenshots": "npm run build && node scripts/screenshots/medication.mjs && node scripts/screenshots/animations.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@mdi/js": "^7.4.47",
+    "acorn": "^8.19.2",
+    "css-tree": "^3.2.1",
+    "playwright": "^1.66.0"
+  }
+}

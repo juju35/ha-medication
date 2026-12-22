@@ -1,0 +1,289 @@
+{
+  "title": "Mediciner",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Vem tar den?",
+        "description": "En post per person eller husdjur. Medicinerna läggs till sedan, på integrationens sida.",
+        "data": {
+          "name": "Namn",
+          "kind": "Person eller husdjur",
+          "grace": "Missad efter"
+        },
+        "data_description": {
+          "grace": "Hur länge efter sin tid en dos räknas som missad."
+        }
+      },
+      "reconfigure": {
+        "title": "Ändra den här personen",
+        "data": {
+          "name": "Namn",
+          "kind": "Person eller husdjur",
+          "grace": "Missad efter"
+        },
+        "data_description": {
+          "grace": "Hur länge efter sin tid en dos räknas som missad."
+        }
+      }
+    },
+    "error": {
+      "no_name": "Ange ett namn.",
+      "name_exists": "Namnet används redan."
+    },
+    "abort": {
+      "reconfigure_successful": "Ändringarna har sparats."
+    }
+  },
+  "config_subentries": {
+    "medicine": {
+      "entry_type": "Medicin",
+      "initiate_flow": {
+        "user": "Lägg till en medicin",
+        "reconfigure": "Ändra medicinen"
+      },
+      "step": {
+        "user": {
+          "title": "Lägg till en medicin",
+          "description": "Skriv av receptet eller bipacksedeln: integrationen påminner och registrerar, den kontrollerar inte doser.",
+          "data": {
+            "name": "Medicin",
+            "form": "Form",
+            "dose": "Dos",
+            "times": "Tider",
+            "days": "Dagar",
+            "note": "Anteckning",
+            "start": "Första dagen",
+            "end": "Sista dagen",
+            "amount": "Dras från förrådet varje gång",
+            "box": "Antal i en förpackning",
+            "low_days": "Lågt förråd under (dagar)",
+            "stock": "Antal i förrådet nu"
+          },
+          "data_description": {
+            "dose": "Så som det står på kortet, till exempel: 1 tablett.",
+            "times": "En tid per rad, till exempel 08:00.",
+            "note": "Till exempel: till maten.",
+            "stock": "Lämna tomt för att inte följa förrådet."
+          }
+        },
+        "reconfigure": {
+          "title": "Ändra medicinen",
+          "data": {
+            "name": "Medicin",
+            "form": "Form",
+            "dose": "Dos",
+            "times": "Tider",
+            "days": "Dagar",
+            "note": "Anteckning",
+            "start": "Första dagen",
+            "end": "Sista dagen",
+            "amount": "Dras från förrådet varje gång",
+            "box": "Antal i en förpackning",
+            "low_days": "Lågt förråd under (dagar)",
+            "paused": "Pausad"
+          },
+          "data_description": {
+            "dose": "Så som det står på kortet, till exempel: 1 tablett.",
+            "times": "En tid per rad, till exempel 08:00.",
+            "note": "Till exempel: till maten.",
+            "paused": "Ingen dos väntas medan medicinen är pausad."
+          }
+        }
+      },
+      "error": {
+        "no_name": "Ange ett namn.",
+        "name_exists": "Namnet används redan.",
+        "bad_time": "Ange tider som 08:00.",
+        "no_day": "Välj minst en dag.",
+        "end_before_start": "Den sista dagen är före den första."
+      },
+      "abort": {
+        "reconfigure_successful": "Ändringarna har sparats."
+      }
+    }
+  },
+  "selector": {
+    "kind": {
+      "options": {
+        "person": "Person",
+        "pet": "Husdjur"
+      }
+    },
+    "form": {
+      "options": {
+        "tablet": "Tablett",
+        "capsule": "Kapsel",
+        "drops": "Droppar",
+        "syrup": "Sirap",
+        "injection": "Injektion",
+        "inhaler": "Inhalator",
+        "patch": "Plåster",
+        "cream": "Kräm",
+        "other": "Annat"
+      }
+    },
+    "days": {
+      "options": {
+        "mon": "Måndag",
+        "tue": "Tisdag",
+        "wed": "Onsdag",
+        "thu": "Torsdag",
+        "fri": "Fredag",
+        "sat": "Lördag",
+        "sun": "Söndag"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "take": {
+        "name": "{medicine} tagen"
+      }
+    },
+    "number": {
+      "stock": {
+        "name": "{medicine} förråd"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "missed": "Missad",
+          "due": "Att ta",
+          "upcoming": "Senare i dag",
+          "done": "Allt taget",
+          "nothing": "Inget i dag"
+        }
+      },
+      "next_dose": {
+        "name": "Nästa dos"
+      },
+      "taken_today": {
+        "name": "Taget i dag"
+      },
+      "adherence": {
+        "name": "Taget på 30 dagar"
+      },
+      "days_left": {
+        "name": "{medicine} dagar kvar"
+      }
+    }
+  },
+  "exceptions": {
+    "no_person": {
+      "message": "Ingen heter {person}."
+    },
+    "no_medicine": {
+      "message": "Ingen medicin heter {medicine}."
+    },
+    "several_medicines": {
+      "message": "Flera personer har {medicine}: ange personen."
+    },
+    "no_dose": {
+      "message": "Ingen dos av {medicine} att registrera vid den tiden."
+    },
+    "already_taken": {
+      "message": "Den här dosen av {medicine} är redan registrerad som tagen."
+    },
+    "nothing_recorded": {
+      "message": "Inget är registrerat för {medicine} vid den tiden."
+    },
+    "in_future": {
+      "message": "Tiden då {medicine} togs kan inte ligga i framtiden."
+    },
+    "no_box": {
+      "message": "Ange antalet i en förpackning {medicine} eller ge ett antal."
+    }
+  },
+  "services": {
+    "take": {
+      "name": "Ta",
+      "description": "Registrerar en dos som tagen och drar den från förrådet.",
+      "fields": {
+        "medicine": {
+          "name": "Medicin",
+          "description": "Dess namn."
+        },
+        "person": {
+          "name": "Person",
+          "description": "Behövs bara när flera personer har en medicin med det namnet."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "Dagen för dosen. I dag som standard."
+        },
+        "time": {
+          "name": "Tid",
+          "description": "Dosens planerade tid. Som standard den första som återstår."
+        },
+        "taken_at": {
+          "name": "Tagen klockan",
+          "description": "När den verkligen togs. Nu som standard."
+        }
+      }
+    },
+    "skip": {
+      "name": "Hoppa över",
+      "description": "Registrerar en dos som medvetet överhoppad.",
+      "fields": {
+        "medicine": {
+          "name": "Medicin",
+          "description": "Dess namn."
+        },
+        "person": {
+          "name": "Person",
+          "description": "Behövs bara när flera personer har en medicin med det namnet."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "Dagen för dosen. I dag som standard."
+        },
+        "time": {
+          "name": "Tid",
+          "description": "Dosens planerade tid. Som standard den första som återstår."
+        }
+      }
+    },
+    "undo": {
+      "name": "Ångra",
+      "description": "Glömmer det som registrerats för en dos och återställer förrådet.",
+      "fields": {
+        "medicine": {
+          "name": "Medicin",
+          "description": "Dess namn."
+        },
+        "person": {
+          "name": "Person",
+          "description": "Behövs bara när flera personer har en medicin med det namnet."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "Dagen för dosen. I dag som standard."
+        },
+        "time": {
+          "name": "Tid",
+          "description": "Dosens planerade tid. Som standard den senast registrerade."
+        }
+      }
+    },
+    "refill": {
+      "name": "Fyll på",
+      "description": "Lägger till en förpackning i förrådet.",
+      "fields": {
+        "medicine": {
+          "name": "Medicin",
+          "description": "Dess namn."
+        },
+        "person": {
+          "name": "Person",
+          "description": "Behövs bara när flera personer har en medicin med det namnet."
+        },
+        "quantity": {
+          "name": "Antal",
+          "description": "Det som läggs till. Som standard antalet i en förpackning."
+        }
+      }
+    }
+  }
+}

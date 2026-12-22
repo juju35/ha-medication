@@ -1,0 +1,289 @@
+{
+  "title": "Zdravila",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Kdo ga jemlje?",
+        "description": "En vnos na osebo ali ljubljenčka. Zdravila se dodajo nato, na strani integracije.",
+        "data": {
+          "name": "Ime",
+          "kind": "Oseba ali ljubljenček",
+          "grace": "Zamujeno po"
+        },
+        "data_description": {
+          "grace": "Koliko časa po svoji uri odmerek velja za zamujenega."
+        }
+      },
+      "reconfigure": {
+        "title": "Spremeni to osebo",
+        "data": {
+          "name": "Ime",
+          "kind": "Oseba ali ljubljenček",
+          "grace": "Zamujeno po"
+        },
+        "data_description": {
+          "grace": "Koliko časa po svoji uri odmerek velja za zamujenega."
+        }
+      }
+    },
+    "error": {
+      "no_name": "Vnesite ime.",
+      "name_exists": "To ime je že v uporabi."
+    },
+    "abort": {
+      "reconfigure_successful": "Spremembe so shranjene."
+    }
+  },
+  "config_subentries": {
+    "medicine": {
+      "entry_type": "Zdravilo",
+      "initiate_flow": {
+        "user": "Dodaj zdravilo",
+        "reconfigure": "Spremeni zdravilo"
+      },
+      "step": {
+        "user": {
+          "title": "Dodaj zdravilo",
+          "description": "Prepišite recept ali navodilo: integracija opominja in beleži, odmerkov ne preverja.",
+          "data": {
+            "name": "Zdravilo",
+            "form": "Oblika",
+            "dose": "Odmerek",
+            "times": "Ure",
+            "days": "Dnevi",
+            "note": "Opomba",
+            "start": "Prvi dan",
+            "end": "Zadnji dan",
+            "amount": "Odšteto od zaloge vsakič",
+            "box": "Količina v škatli",
+            "low_days": "Nizka zaloga pod (dni)",
+            "stock": "Trenutna količina v zalogi"
+          },
+          "data_description": {
+            "dose": "Kot piše na kartici, na primer: 1 tableta.",
+            "times": "Ena ura na vrstico, na primer 08:00.",
+            "note": "Na primer: ob obroku.",
+            "stock": "Pustite prazno, če zaloge ne želite spremljati."
+          }
+        },
+        "reconfigure": {
+          "title": "Spremeni zdravilo",
+          "data": {
+            "name": "Zdravilo",
+            "form": "Oblika",
+            "dose": "Odmerek",
+            "times": "Ure",
+            "days": "Dnevi",
+            "note": "Opomba",
+            "start": "Prvi dan",
+            "end": "Zadnji dan",
+            "amount": "Odšteto od zaloge vsakič",
+            "box": "Količina v škatli",
+            "low_days": "Nizka zaloga pod (dni)",
+            "paused": "Začasno ustavljeno"
+          },
+          "data_description": {
+            "dose": "Kot piše na kartici, na primer: 1 tableta.",
+            "times": "Ena ura na vrstico, na primer 08:00.",
+            "note": "Na primer: ob obroku.",
+            "paused": "Dokler je zdravilo ustavljeno, se ne pričakuje noben odmerek."
+          }
+        }
+      },
+      "error": {
+        "no_name": "Vnesite ime.",
+        "name_exists": "To ime je že v uporabi.",
+        "bad_time": "Vnesite ure, kot je 08:00.",
+        "no_day": "Izberite vsaj en dan.",
+        "end_before_start": "Zadnji dan je pred prvim."
+      },
+      "abort": {
+        "reconfigure_successful": "Spremembe so shranjene."
+      }
+    }
+  },
+  "selector": {
+    "kind": {
+      "options": {
+        "person": "Oseba",
+        "pet": "Ljubljenček"
+      }
+    },
+    "form": {
+      "options": {
+        "tablet": "Tableta",
+        "capsule": "Kapsula",
+        "drops": "Kapljice",
+        "syrup": "Sirup",
+        "injection": "Injekcija",
+        "inhaler": "Inhalator",
+        "patch": "Obliž",
+        "cream": "Krema",
+        "other": "Drugo"
+      }
+    },
+    "days": {
+      "options": {
+        "mon": "Ponedeljek",
+        "tue": "Torek",
+        "wed": "Sreda",
+        "thu": "Četrtek",
+        "fri": "Petek",
+        "sat": "Sobota",
+        "sun": "Nedelja"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "take": {
+        "name": "{medicine} vzeto"
+      }
+    },
+    "number": {
+      "stock": {
+        "name": "{medicine} zaloga"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Stanje",
+        "state": {
+          "missed": "Zamujeno",
+          "due": "Za vzeti",
+          "upcoming": "Pozneje danes",
+          "done": "Vse vzeto",
+          "nothing": "Danes nič"
+        }
+      },
+      "next_dose": {
+        "name": "Naslednji odmerek"
+      },
+      "taken_today": {
+        "name": "Vzeto danes"
+      },
+      "adherence": {
+        "name": "Vzeto v 30 dneh"
+      },
+      "days_left": {
+        "name": "{medicine} preostali dnevi"
+      }
+    }
+  },
+  "exceptions": {
+    "no_person": {
+      "message": "Nihče se ne imenuje {person}."
+    },
+    "no_medicine": {
+      "message": "Nobeno zdravilo se ne imenuje {medicine}."
+    },
+    "several_medicines": {
+      "message": "Več oseb ima {medicine}: dodajte osebo."
+    },
+    "no_dose": {
+      "message": "Ob tej uri ni odmerka {medicine} za beleženje."
+    },
+    "already_taken": {
+      "message": "Ta odmerek {medicine} je že zabeležen kot vzet."
+    },
+    "nothing_recorded": {
+      "message": "Za {medicine} ob tej uri ni nič zabeleženo."
+    },
+    "in_future": {
+      "message": "Čas jemanja {medicine} ne more biti v prihodnosti."
+    },
+    "no_box": {
+      "message": "Nastavite količino v škatli za {medicine} ali navedite količino."
+    }
+  },
+  "services": {
+    "take": {
+      "name": "Vzemi",
+      "description": "Zabeleži odmerek kot vzet in ga odšteje od zaloge.",
+      "fields": {
+        "medicine": {
+          "name": "Zdravilo",
+          "description": "Njegovo ime."
+        },
+        "person": {
+          "name": "Oseba",
+          "description": "Potrebno le, kadar ima več oseb zdravilo s tem imenom."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "Dan odmerka. Privzeto danes."
+        },
+        "time": {
+          "name": "Čas",
+          "description": "Načrtovana ura odmerka. Privzeto prvi, ki še čaka."
+        },
+        "taken_at": {
+          "name": "Vzeto ob",
+          "description": "Kdaj je bilo res vzeto. Privzeto zdaj."
+        }
+      }
+    },
+    "skip": {
+      "name": "Izpusti",
+      "description": "Zabeleži odmerek kot namerno izpuščen.",
+      "fields": {
+        "medicine": {
+          "name": "Zdravilo",
+          "description": "Njegovo ime."
+        },
+        "person": {
+          "name": "Oseba",
+          "description": "Potrebno le, kadar ima več oseb zdravilo s tem imenom."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "Dan odmerka. Privzeto danes."
+        },
+        "time": {
+          "name": "Čas",
+          "description": "Načrtovana ura odmerka. Privzeto prvi, ki še čaka."
+        }
+      }
+    },
+    "undo": {
+      "name": "Razveljavi",
+      "description": "Pozabi, kar je bilo zabeleženo za odmerek, in vrne zalogo.",
+      "fields": {
+        "medicine": {
+          "name": "Zdravilo",
+          "description": "Njegovo ime."
+        },
+        "person": {
+          "name": "Oseba",
+          "description": "Potrebno le, kadar ima več oseb zdravilo s tem imenom."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "Dan odmerka. Privzeto danes."
+        },
+        "time": {
+          "name": "Čas",
+          "description": "Načrtovana ura odmerka. Privzeto zadnji zabeleženi."
+        }
+      }
+    },
+    "refill": {
+      "name": "Dopolni",
+      "description": "Doda škatlo v zalogo.",
+      "fields": {
+        "medicine": {
+          "name": "Zdravilo",
+          "description": "Njegovo ime."
+        },
+        "person": {
+          "name": "Oseba",
+          "description": "Potrebno le, kadar ima več oseb zdravilo s tem imenom."
+        },
+        "quantity": {
+          "name": "Količina",
+          "description": "Kaj se doda. Privzeto količina v škatli."
+        }
+      }
+    }
+  }
+}
