@@ -1,0 +1,289 @@
+{
+  "title": "Gyógyszerek",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ki szedi?",
+        "description": "Személyenként vagy háziállatonként egy bejegyzés. A gyógyszereket ezután lehet hozzáadni, az integráció oldalán.",
+        "data": {
+          "name": "Név",
+          "kind": "Személy vagy háziállat",
+          "grace": "Kimaradt ennyi idő után"
+        },
+        "data_description": {
+          "grace": "Mennyivel az időpontja után számít egy adag kimaradtnak."
+        }
+      },
+      "reconfigure": {
+        "title": "Személy módosítása",
+        "data": {
+          "name": "Név",
+          "kind": "Személy vagy háziállat",
+          "grace": "Kimaradt ennyi idő után"
+        },
+        "data_description": {
+          "grace": "Mennyivel az időpontja után számít egy adag kimaradtnak."
+        }
+      }
+    },
+    "error": {
+      "no_name": "Adj meg egy nevet.",
+      "name_exists": "Ez a név már foglalt."
+    },
+    "abort": {
+      "reconfigure_successful": "Módosítások mentve."
+    }
+  },
+  "config_subentries": {
+    "medicine": {
+      "entry_type": "Gyógyszer",
+      "initiate_flow": {
+        "user": "Gyógyszer hozzáadása",
+        "reconfigure": "Gyógyszer módosítása"
+      },
+      "step": {
+        "user": {
+          "title": "Gyógyszer hozzáadása",
+          "description": "Másold le a receptet vagy a betegtájékoztatót: az integráció emlékeztet és rögzít, az adagokat nem ellenőrzi.",
+          "data": {
+            "name": "Gyógyszer",
+            "form": "Forma",
+            "dose": "Adag",
+            "times": "Időpontok",
+            "days": "Napok",
+            "note": "Megjegyzés",
+            "start": "Első nap",
+            "end": "Utolsó nap",
+            "amount": "Alkalmanként levonva a készletből",
+            "box": "Mennyiség egy dobozban",
+            "low_days": "Alacsony készlet ez alatt (nap)",
+            "stock": "Jelenlegi mennyiség készleten"
+          },
+          "data_description": {
+            "dose": "Ahogy a kártyán szerepel, például: 1 tabletta.",
+            "times": "Soronként egy időpont, például 08:00.",
+            "note": "Például: étkezés közben.",
+            "stock": "Hagyd üresen, ha nem kell követni a készletet."
+          }
+        },
+        "reconfigure": {
+          "title": "Gyógyszer módosítása",
+          "data": {
+            "name": "Gyógyszer",
+            "form": "Forma",
+            "dose": "Adag",
+            "times": "Időpontok",
+            "days": "Napok",
+            "note": "Megjegyzés",
+            "start": "Első nap",
+            "end": "Utolsó nap",
+            "amount": "Alkalmanként levonva a készletből",
+            "box": "Mennyiség egy dobozban",
+            "low_days": "Alacsony készlet ez alatt (nap)",
+            "paused": "Szüneteltetve"
+          },
+          "data_description": {
+            "dose": "Ahogy a kártyán szerepel, például: 1 tabletta.",
+            "times": "Soronként egy időpont, például 08:00.",
+            "note": "Például: étkezés közben.",
+            "paused": "Amíg a gyógyszer szünetel, nem várható adag."
+          }
+        }
+      },
+      "error": {
+        "no_name": "Adj meg egy nevet.",
+        "name_exists": "Ez a név már foglalt.",
+        "bad_time": "Így add meg az időpontokat: 08:00.",
+        "no_day": "Válassz legalább egy napot.",
+        "end_before_start": "Az utolsó nap az első előtt van."
+      },
+      "abort": {
+        "reconfigure_successful": "Módosítások mentve."
+      }
+    }
+  },
+  "selector": {
+    "kind": {
+      "options": {
+        "person": "Személy",
+        "pet": "Háziállat"
+      }
+    },
+    "form": {
+      "options": {
+        "tablet": "Tabletta",
+        "capsule": "Kapszula",
+        "drops": "Csepp",
+        "syrup": "Szirup",
+        "injection": "Injekció",
+        "inhaler": "Inhalátor",
+        "patch": "Tapasz",
+        "cream": "Krém",
+        "other": "Egyéb"
+      }
+    },
+    "days": {
+      "options": {
+        "mon": "Hétfő",
+        "tue": "Kedd",
+        "wed": "Szerda",
+        "thu": "Csütörtök",
+        "fri": "Péntek",
+        "sat": "Szombat",
+        "sun": "Vasárnap"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "take": {
+        "name": "{medicine} bevéve"
+      }
+    },
+    "number": {
+      "stock": {
+        "name": "{medicine} készlet"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Állapot",
+        "state": {
+          "missed": "Kimaradt",
+          "due": "Beveendő",
+          "upcoming": "Később ma",
+          "done": "Minden bevéve",
+          "nothing": "Ma semmi"
+        }
+      },
+      "next_dose": {
+        "name": "Következő adag"
+      },
+      "taken_today": {
+        "name": "Ma bevéve"
+      },
+      "adherence": {
+        "name": "30 nap alatt bevéve"
+      },
+      "days_left": {
+        "name": "{medicine} hátralévő napok"
+      }
+    }
+  },
+  "exceptions": {
+    "no_person": {
+      "message": "Senkit nem hívnak így: {person}."
+    },
+    "no_medicine": {
+      "message": "Nincs ilyen nevű gyógyszer: {medicine}."
+    },
+    "several_medicines": {
+      "message": "Többen is szedik ezt: {medicine}. Add meg a személyt."
+    },
+    "no_dose": {
+      "message": "Nincs ekkor rögzíthető adag ebből: {medicine}."
+    },
+    "already_taken": {
+      "message": "Ez az adag már rögzítve van: {medicine}."
+    },
+    "nothing_recorded": {
+      "message": "Ekkor semmi sincs rögzítve ehhez: {medicine}."
+    },
+    "in_future": {
+      "message": "A bevétel ideje nem lehet a jövőben: {medicine}."
+    },
+    "no_box": {
+      "message": "Állítsd be az egy dobozban lévő mennyiséget ({medicine}), vagy adj meg egy mennyiséget."
+    }
+  },
+  "services": {
+    "take": {
+      "name": "Bevétel",
+      "description": "Rögzíti egy adag bevételét, és levonja a készletből.",
+      "fields": {
+        "medicine": {
+          "name": "Gyógyszer",
+          "description": "A neve."
+        },
+        "person": {
+          "name": "Személy",
+          "description": "Csak akkor kell, ha többeknek is van ilyen nevű gyógyszere."
+        },
+        "date": {
+          "name": "Dátum",
+          "description": "Az adag napja. Alapértelmezés szerint ma."
+        },
+        "time": {
+          "name": "Időpont",
+          "description": "Az adag tervezett ideje. Alapértelmezés szerint az első, még be nem vett adag."
+        },
+        "taken_at": {
+          "name": "Bevéve ekkor",
+          "description": "Mikor lett ténylegesen bevéve. Alapértelmezés szerint most."
+        }
+      }
+    },
+    "skip": {
+      "name": "Kihagyás",
+      "description": "Szándékosan kihagyottként rögzít egy adagot.",
+      "fields": {
+        "medicine": {
+          "name": "Gyógyszer",
+          "description": "A neve."
+        },
+        "person": {
+          "name": "Személy",
+          "description": "Csak akkor kell, ha többeknek is van ilyen nevű gyógyszere."
+        },
+        "date": {
+          "name": "Dátum",
+          "description": "Az adag napja. Alapértelmezés szerint ma."
+        },
+        "time": {
+          "name": "Időpont",
+          "description": "Az adag tervezett ideje. Alapértelmezés szerint az első, még be nem vett adag."
+        }
+      }
+    },
+    "undo": {
+      "name": "Visszavonás",
+      "description": "Törli az adaghoz rögzítetteket, és visszaadja a készletet.",
+      "fields": {
+        "medicine": {
+          "name": "Gyógyszer",
+          "description": "A neve."
+        },
+        "person": {
+          "name": "Személy",
+          "description": "Csak akkor kell, ha többeknek is van ilyen nevű gyógyszere."
+        },
+        "date": {
+          "name": "Dátum",
+          "description": "Az adag napja. Alapértelmezés szerint ma."
+        },
+        "time": {
+          "name": "Időpont",
+          "description": "Az adag tervezett ideje. Alapértelmezés szerint az utoljára rögzített."
+        }
+      }
+    },
+    "refill": {
+      "name": "Feltöltés",
+      "description": "Egy dobozt ad a készlethez.",
+      "fields": {
+        "medicine": {
+          "name": "Gyógyszer",
+          "description": "A neve."
+        },
+        "person": {
+          "name": "Személy",
+          "description": "Csak akkor kell, ha többeknek is van ilyen nevű gyógyszere."
+        },
+        "quantity": {
+          "name": "Mennyiség",
+          "description": "Amennyit hozzáad. Alapértelmezés szerint egy doboz mennyisége."
+        }
+      }
+    }
+  }
+}

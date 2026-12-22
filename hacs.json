@@ -1,0 +1,8 @@
+{
+  "name": "Medication",
+  "content_in_root": false,
+  "render_readme": true,
+  "zip_release": true,
+  "filename": "medication.zip",
+  "homeassistant": "2025.4.0"
+}

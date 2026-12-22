@@ -1,0 +1,289 @@
+{
+  "title": "Lieky",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Kto ho užíva?",
+        "description": "Jeden záznam na osobu alebo zviera. Lieky sa pridávajú potom, na stránke integrácie.",
+        "data": {
+          "name": "Meno",
+          "kind": "Osoba alebo zviera",
+          "grace": "Zmeškané po"
+        },
+        "data_description": {
+          "grace": "Ako dlho po svojom čase sa dávka počíta ako zmeškaná."
+        }
+      },
+      "reconfigure": {
+        "title": "Zmeniť túto osobu",
+        "data": {
+          "name": "Meno",
+          "kind": "Osoba alebo zviera",
+          "grace": "Zmeškané po"
+        },
+        "data_description": {
+          "grace": "Ako dlho po svojom čase sa dávka počíta ako zmeškaná."
+        }
+      }
+    },
+    "error": {
+      "no_name": "Zadajte meno.",
+      "name_exists": "Toto meno sa už používa."
+    },
+    "abort": {
+      "reconfigure_successful": "Zmeny uložené."
+    }
+  },
+  "config_subentries": {
+    "medicine": {
+      "entry_type": "Liek",
+      "initiate_flow": {
+        "user": "Pridať liek",
+        "reconfigure": "Zmeniť liek"
+      },
+      "step": {
+        "user": {
+          "title": "Pridať liek",
+          "description": "Opíšte recept alebo príbalový leták: integrácia pripomína a zaznamenáva, dávky nekontroluje.",
+          "data": {
+            "name": "Liek",
+            "form": "Forma",
+            "dose": "Dávka",
+            "times": "Časy",
+            "days": "Dni",
+            "note": "Poznámka",
+            "start": "Prvý deň",
+            "end": "Posledný deň",
+            "amount": "Odpočíta sa zo zásoby zakaždým",
+            "box": "Množstvo v balení",
+            "low_days": "Nízka zásoba pod (dní)",
+            "stock": "Množstvo v zásobe teraz"
+          },
+          "data_description": {
+            "dose": "Tak, ako je na karte, napríklad: 1 tableta.",
+            "times": "Jeden čas na riadok, napríklad 08:00.",
+            "note": "Napríklad: s jedlom.",
+            "stock": "Nechajte prázdne, ak zásobu nechcete sledovať."
+          }
+        },
+        "reconfigure": {
+          "title": "Zmeniť liek",
+          "data": {
+            "name": "Liek",
+            "form": "Forma",
+            "dose": "Dávka",
+            "times": "Časy",
+            "days": "Dni",
+            "note": "Poznámka",
+            "start": "Prvý deň",
+            "end": "Posledný deň",
+            "amount": "Odpočíta sa zo zásoby zakaždým",
+            "box": "Množstvo v balení",
+            "low_days": "Nízka zásoba pod (dní)",
+            "paused": "Pozastavené"
+          },
+          "data_description": {
+            "dose": "Tak, ako je na karte, napríklad: 1 tableta.",
+            "times": "Jeden čas na riadok, napríklad 08:00.",
+            "note": "Napríklad: s jedlom.",
+            "paused": "Kým je liek pozastavený, neočakáva sa žiadna dávka."
+          }
+        }
+      },
+      "error": {
+        "no_name": "Zadajte meno.",
+        "name_exists": "Toto meno sa už používa.",
+        "bad_time": "Zadajte časy ako 08:00.",
+        "no_day": "Vyberte aspoň jeden deň.",
+        "end_before_start": "Posledný deň je pred prvým."
+      },
+      "abort": {
+        "reconfigure_successful": "Zmeny uložené."
+      }
+    }
+  },
+  "selector": {
+    "kind": {
+      "options": {
+        "person": "Osoba",
+        "pet": "Zviera"
+      }
+    },
+    "form": {
+      "options": {
+        "tablet": "Tableta",
+        "capsule": "Kapsula",
+        "drops": "Kvapky",
+        "syrup": "Sirup",
+        "injection": "Injekcia",
+        "inhaler": "Inhalátor",
+        "patch": "Náplasť",
+        "cream": "Krém",
+        "other": "Iné"
+      }
+    },
+    "days": {
+      "options": {
+        "mon": "Pondelok",
+        "tue": "Utorok",
+        "wed": "Streda",
+        "thu": "Štvrtok",
+        "fri": "Piatok",
+        "sat": "Sobota",
+        "sun": "Nedeľa"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "take": {
+        "name": "{medicine} užité"
+      }
+    },
+    "number": {
+      "stock": {
+        "name": "{medicine} zásoba"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Stav",
+        "state": {
+          "missed": "Zmeškané",
+          "due": "Užiť",
+          "upcoming": "Neskôr dnes",
+          "done": "Všetko užité",
+          "nothing": "Dnes nič"
+        }
+      },
+      "next_dose": {
+        "name": "Ďalšia dávka"
+      },
+      "taken_today": {
+        "name": "Užité dnes"
+      },
+      "adherence": {
+        "name": "Užité za 30 dní"
+      },
+      "days_left": {
+        "name": "{medicine} zostáva dní"
+      }
+    }
+  },
+  "exceptions": {
+    "no_person": {
+      "message": "Nikto sa nevolá {person}."
+    },
+    "no_medicine": {
+      "message": "Žiadny liek sa nevolá {medicine}."
+    },
+    "several_medicines": {
+      "message": "{medicine} má viac osôb: doplňte osobu."
+    },
+    "no_dose": {
+      "message": "V tom čase nie je žiadna dávka {medicine} na zaznamenanie."
+    },
+    "already_taken": {
+      "message": "Táto dávka {medicine} je už zaznamenaná ako užitá."
+    },
+    "nothing_recorded": {
+      "message": "Pre {medicine} nie je v tom čase nič zaznamenané."
+    },
+    "in_future": {
+      "message": "Čas užitia {medicine} nemôže byť v budúcnosti."
+    },
+    "no_box": {
+      "message": "Nastavte množstvo v balení {medicine} alebo zadajte množstvo."
+    }
+  },
+  "services": {
+    "take": {
+      "name": "Užiť",
+      "description": "Zaznamená dávku ako užitú a odpočíta ju zo zásoby.",
+      "fields": {
+        "medicine": {
+          "name": "Liek",
+          "description": "Jeho názov."
+        },
+        "person": {
+          "name": "Osoba",
+          "description": "Potrebné, len ak má liek s týmto názvom viac osôb."
+        },
+        "date": {
+          "name": "Dátum",
+          "description": "Deň dávky. Predvolene dnes."
+        },
+        "time": {
+          "name": "Čas",
+          "description": "Plánovaný čas dávky. Predvolene prvá neužitá."
+        },
+        "taken_at": {
+          "name": "Užité o",
+          "description": "Kedy bol naozaj užitý. Predvolene teraz."
+        }
+      }
+    },
+    "skip": {
+      "name": "Vynechať",
+      "description": "Zaznamená dávku ako zámerne vynechanú.",
+      "fields": {
+        "medicine": {
+          "name": "Liek",
+          "description": "Jeho názov."
+        },
+        "person": {
+          "name": "Osoba",
+          "description": "Potrebné, len ak má liek s týmto názvom viac osôb."
+        },
+        "date": {
+          "name": "Dátum",
+          "description": "Deň dávky. Predvolene dnes."
+        },
+        "time": {
+          "name": "Čas",
+          "description": "Plánovaný čas dávky. Predvolene prvá neužitá."
+        }
+      }
+    },
+    "undo": {
+      "name": "Vrátiť späť",
+      "description": "Zabudne, čo bolo pre dávku zaznamenané, a vráti zásobu.",
+      "fields": {
+        "medicine": {
+          "name": "Liek",
+          "description": "Jeho názov."
+        },
+        "person": {
+          "name": "Osoba",
+          "description": "Potrebné, len ak má liek s týmto názvom viac osôb."
+        },
+        "date": {
+          "name": "Dátum",
+          "description": "Deň dávky. Predvolene dnes."
+        },
+        "time": {
+          "name": "Čas",
+          "description": "Plánovaný čas dávky. Predvolene posledná zaznamenaná."
+        }
+      }
+    },
+    "refill": {
+      "name": "Doplniť",
+      "description": "Pridá balenie do zásoby.",
+      "fields": {
+        "medicine": {
+          "name": "Liek",
+          "description": "Jeho názov."
+        },
+        "person": {
+          "name": "Osoba",
+          "description": "Potrebné, len ak má liek s týmto názvom viac osôb."
+        },
+        "quantity": {
+          "name": "Množstvo",
+          "description": "Čo sa pridá. Predvolene množstvo v balení."
+        }
+      }
+    }
+  }
+}

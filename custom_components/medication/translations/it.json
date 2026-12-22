@@ -1,0 +1,289 @@
+{
+  "title": "Farmaci",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Chi lo prende?",
+        "description": "Una voce per persona o animale. I farmaci si aggiungono dopo, nella pagina dell'integrazione.",
+        "data": {
+          "name": "Nome",
+          "kind": "Persona o animale",
+          "grace": "Saltata dopo"
+        },
+        "data_description": {
+          "grace": "Quanto tempo dopo la sua ora una dose conta come saltata."
+        }
+      },
+      "reconfigure": {
+        "title": "Modifica questa persona",
+        "data": {
+          "name": "Nome",
+          "kind": "Persona o animale",
+          "grace": "Saltata dopo"
+        },
+        "data_description": {
+          "grace": "Quanto tempo dopo la sua ora una dose conta come saltata."
+        }
+      }
+    },
+    "error": {
+      "no_name": "Inserisci un nome.",
+      "name_exists": "Questo nome è già usato."
+    },
+    "abort": {
+      "reconfigure_successful": "Modifiche salvate."
+    }
+  },
+  "config_subentries": {
+    "medicine": {
+      "entry_type": "Farmaco",
+      "initiate_flow": {
+        "user": "Aggiungi un farmaco",
+        "reconfigure": "Modifica il farmaco"
+      },
+      "step": {
+        "user": {
+          "title": "Aggiungi un farmaco",
+          "description": "Copia la ricetta o il foglietto illustrativo: l'integrazione ricorda e registra, non controlla le dosi.",
+          "data": {
+            "name": "Farmaco",
+            "form": "Forma",
+            "dose": "Dose",
+            "times": "Orari",
+            "days": "Giorni",
+            "note": "Nota",
+            "start": "Primo giorno",
+            "end": "Ultimo giorno",
+            "amount": "Tolto dalla scorta ogni volta",
+            "box": "Quantità per confezione",
+            "low_days": "Scorta bassa sotto (giorni)",
+            "stock": "Quantità in scorta ora"
+          },
+          "data_description": {
+            "dose": "Come si legge sulla scheda, per esempio: 1 compressa.",
+            "times": "Un orario per riga, per esempio 08:00.",
+            "note": "Per esempio: durante il pasto.",
+            "stock": "Lascia vuoto per non seguire la scorta."
+          }
+        },
+        "reconfigure": {
+          "title": "Modifica il farmaco",
+          "data": {
+            "name": "Farmaco",
+            "form": "Forma",
+            "dose": "Dose",
+            "times": "Orari",
+            "days": "Giorni",
+            "note": "Nota",
+            "start": "Primo giorno",
+            "end": "Ultimo giorno",
+            "amount": "Tolto dalla scorta ogni volta",
+            "box": "Quantità per confezione",
+            "low_days": "Scorta bassa sotto (giorni)",
+            "paused": "In pausa"
+          },
+          "data_description": {
+            "dose": "Come si legge sulla scheda, per esempio: 1 compressa.",
+            "times": "Un orario per riga, per esempio 08:00.",
+            "note": "Per esempio: durante il pasto.",
+            "paused": "Nessuna dose è attesa finché il farmaco è in pausa."
+          }
+        }
+      },
+      "error": {
+        "no_name": "Inserisci un nome.",
+        "name_exists": "Questo nome è già usato.",
+        "bad_time": "Inserisci orari come 08:00.",
+        "no_day": "Scegli almeno un giorno.",
+        "end_before_start": "L'ultimo giorno precede il primo."
+      },
+      "abort": {
+        "reconfigure_successful": "Modifiche salvate."
+      }
+    }
+  },
+  "selector": {
+    "kind": {
+      "options": {
+        "person": "Persona",
+        "pet": "Animale"
+      }
+    },
+    "form": {
+      "options": {
+        "tablet": "Compressa",
+        "capsule": "Capsula",
+        "drops": "Gocce",
+        "syrup": "Sciroppo",
+        "injection": "Iniezione",
+        "inhaler": "Inalatore",
+        "patch": "Cerotto",
+        "cream": "Crema",
+        "other": "Altro"
+      }
+    },
+    "days": {
+      "options": {
+        "mon": "Lunedì",
+        "tue": "Martedì",
+        "wed": "Mercoledì",
+        "thu": "Giovedì",
+        "fri": "Venerdì",
+        "sat": "Sabato",
+        "sun": "Domenica"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "take": {
+        "name": "{medicine} preso"
+      }
+    },
+    "number": {
+      "stock": {
+        "name": "Scorta di {medicine}"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Stato",
+        "state": {
+          "missed": "Saltata",
+          "due": "Da prendere",
+          "upcoming": "Più tardi oggi",
+          "done": "Tutto preso",
+          "nothing": "Niente oggi"
+        }
+      },
+      "next_dose": {
+        "name": "Prossima dose"
+      },
+      "taken_today": {
+        "name": "Presi oggi"
+      },
+      "adherence": {
+        "name": "Presi in 30 giorni"
+      },
+      "days_left": {
+        "name": "Giorni rimasti di {medicine}"
+      }
+    }
+  },
+  "exceptions": {
+    "no_person": {
+      "message": "Nessuno si chiama {person}."
+    },
+    "no_medicine": {
+      "message": "Nessun farmaco si chiama {medicine}."
+    },
+    "several_medicines": {
+      "message": "Più persone hanno {medicine}: indica la persona."
+    },
+    "no_dose": {
+      "message": "Nessuna dose di {medicine} da registrare a quell'ora."
+    },
+    "already_taken": {
+      "message": "Questa dose di {medicine} è già registrata come presa."
+    },
+    "nothing_recorded": {
+      "message": "Niente è registrato per {medicine} a quell'ora."
+    },
+    "in_future": {
+      "message": "L'ora in cui {medicine} è stato preso non può essere nel futuro."
+    },
+    "no_box": {
+      "message": "Imposta la quantità per confezione di {medicine} o indica una quantità."
+    }
+  },
+  "services": {
+    "take": {
+      "name": "Prendi",
+      "description": "Registra una dose come presa e la toglie dalla scorta.",
+      "fields": {
+        "medicine": {
+          "name": "Farmaco",
+          "description": "Il suo nome."
+        },
+        "person": {
+          "name": "Persona",
+          "description": "Serve solo quando più persone hanno un farmaco con quel nome."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Il giorno della dose. Oggi per impostazione predefinita."
+        },
+        "time": {
+          "name": "Ora",
+          "description": "L'ora prevista della dose. Per impostazione predefinita, la prima ancora da prendere."
+        },
+        "taken_at": {
+          "name": "Preso alle",
+          "description": "Quando è stato preso davvero. Adesso per impostazione predefinita."
+        }
+      }
+    },
+    "skip": {
+      "name": "Ometti",
+      "description": "Registra una dose come omessa di proposito.",
+      "fields": {
+        "medicine": {
+          "name": "Farmaco",
+          "description": "Il suo nome."
+        },
+        "person": {
+          "name": "Persona",
+          "description": "Serve solo quando più persone hanno un farmaco con quel nome."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Il giorno della dose. Oggi per impostazione predefinita."
+        },
+        "time": {
+          "name": "Ora",
+          "description": "L'ora prevista della dose. Per impostazione predefinita, la prima ancora da prendere."
+        }
+      }
+    },
+    "undo": {
+      "name": "Annulla",
+      "description": "Dimentica quanto registrato per una dose e restituisce la scorta.",
+      "fields": {
+        "medicine": {
+          "name": "Farmaco",
+          "description": "Il suo nome."
+        },
+        "person": {
+          "name": "Persona",
+          "description": "Serve solo quando più persone hanno un farmaco con quel nome."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Il giorno della dose. Oggi per impostazione predefinita."
+        },
+        "time": {
+          "name": "Ora",
+          "description": "L'ora prevista della dose. Per impostazione predefinita, l'ultima registrata."
+        }
+      }
+    },
+    "refill": {
+      "name": "Rifornisci",
+      "description": "Aggiunge una confezione alla scorta.",
+      "fields": {
+        "medicine": {
+          "name": "Farmaco",
+          "description": "Il suo nome."
+        },
+        "person": {
+          "name": "Persona",
+          "description": "Serve solo quando più persone hanno un farmaco con quel nome."
+        },
+        "quantity": {
+          "name": "Quantità",
+          "description": "Quanto si aggiunge. Per impostazione predefinita, la quantità per confezione."
+        }
+      }
+    }
+  }
+}

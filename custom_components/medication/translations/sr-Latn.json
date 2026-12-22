@@ -1,0 +1,289 @@
+{
+  "title": "Lekovi",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ko ga uzima?",
+        "description": "Jedan unos po osobi ili ljubimcu. Lekovi se zatim dodaju na stranici integracije.",
+        "data": {
+          "name": "Ime",
+          "kind": "Osoba ili ljubimac",
+          "grace": "Propušteno posle"
+        },
+        "data_description": {
+          "grace": "Koliko dugo posle svog vremena doza važi kao propuštena."
+        }
+      },
+      "reconfigure": {
+        "title": "Izmeni ovu osobu",
+        "data": {
+          "name": "Ime",
+          "kind": "Osoba ili ljubimac",
+          "grace": "Propušteno posle"
+        },
+        "data_description": {
+          "grace": "Koliko dugo posle svog vremena doza važi kao propuštena."
+        }
+      }
+    },
+    "error": {
+      "no_name": "Unesite ime.",
+      "name_exists": "Ovo ime se već koristi."
+    },
+    "abort": {
+      "reconfigure_successful": "Izmene su sačuvane."
+    }
+  },
+  "config_subentries": {
+    "medicine": {
+      "entry_type": "Lek",
+      "initiate_flow": {
+        "user": "Dodaj lek",
+        "reconfigure": "Izmeni lek"
+      },
+      "step": {
+        "user": {
+          "title": "Dodaj lek",
+          "description": "Prepišite recept ili uputstvo: integracija podseća i beleži, ne proverava doze.",
+          "data": {
+            "name": "Lek",
+            "form": "Oblik",
+            "dose": "Doza",
+            "times": "Vremena",
+            "days": "Dani",
+            "note": "Napomena",
+            "start": "Prvi dan",
+            "end": "Poslednji dan",
+            "amount": "Oduzima se od zalihe svaki put",
+            "box": "Količina u kutiji",
+            "low_days": "Mala zaliha ispod (dana)",
+            "stock": "Trenutna količina na zalihama"
+          },
+          "data_description": {
+            "dose": "Kako piše na kartici, na primer: 1 tableta.",
+            "times": "Jedno vreme po redu, na primer 08:00.",
+            "note": "Na primer: uz obrok.",
+            "stock": "Ostavite prazno da se zaliha ne prati."
+          }
+        },
+        "reconfigure": {
+          "title": "Izmeni lek",
+          "data": {
+            "name": "Lek",
+            "form": "Oblik",
+            "dose": "Doza",
+            "times": "Vremena",
+            "days": "Dani",
+            "note": "Napomena",
+            "start": "Prvi dan",
+            "end": "Poslednji dan",
+            "amount": "Oduzima se od zalihe svaki put",
+            "box": "Količina u kutiji",
+            "low_days": "Mala zaliha ispod (dana)",
+            "paused": "Pauzirano"
+          },
+          "data_description": {
+            "dose": "Kako piše na kartici, na primer: 1 tableta.",
+            "times": "Jedno vreme po redu, na primer 08:00.",
+            "note": "Na primer: uz obrok.",
+            "paused": "Dok je lek pauziran, ne očekuje se nijedna doza."
+          }
+        }
+      },
+      "error": {
+        "no_name": "Unesite ime.",
+        "name_exists": "Ovo ime se već koristi.",
+        "bad_time": "Unesite vremena kao 08:00.",
+        "no_day": "Izaberite bar jedan dan.",
+        "end_before_start": "Poslednji dan je pre prvog."
+      },
+      "abort": {
+        "reconfigure_successful": "Izmene su sačuvane."
+      }
+    }
+  },
+  "selector": {
+    "kind": {
+      "options": {
+        "person": "Osoba",
+        "pet": "Ljubimac"
+      }
+    },
+    "form": {
+      "options": {
+        "tablet": "Tableta",
+        "capsule": "Kapsula",
+        "drops": "Kapi",
+        "syrup": "Sirup",
+        "injection": "Injekcija",
+        "inhaler": "Inhalator",
+        "patch": "Flaster",
+        "cream": "Krema",
+        "other": "Drugo"
+      }
+    },
+    "days": {
+      "options": {
+        "mon": "Ponedeljak",
+        "tue": "Utorak",
+        "wed": "Sreda",
+        "thu": "Četvrtak",
+        "fri": "Petak",
+        "sat": "Subota",
+        "sun": "Nedelja"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "take": {
+        "name": "{medicine} uzeto"
+      }
+    },
+    "number": {
+      "stock": {
+        "name": "{medicine} zaliha"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Stanje",
+        "state": {
+          "missed": "Propušteno",
+          "due": "Za uzimanje",
+          "upcoming": "Kasnije danas",
+          "done": "Sve uzeto",
+          "nothing": "Danas ništa"
+        }
+      },
+      "next_dose": {
+        "name": "Sledeća doza"
+      },
+      "taken_today": {
+        "name": "Uzeto danas"
+      },
+      "adherence": {
+        "name": "Uzeto u 30 dana"
+      },
+      "days_left": {
+        "name": "{medicine} preostalo dana"
+      }
+    }
+  },
+  "exceptions": {
+    "no_person": {
+      "message": "Niko se ne zove {person}."
+    },
+    "no_medicine": {
+      "message": "Nijedan lek se ne zove {medicine}."
+    },
+    "several_medicines": {
+      "message": "Više osoba ima {medicine}: dodajte osobu."
+    },
+    "no_dose": {
+      "message": "Nema doze leka {medicine} za beleženje u to vreme."
+    },
+    "already_taken": {
+      "message": "Ova doza leka {medicine} je već zabeležena."
+    },
+    "nothing_recorded": {
+      "message": "Ništa nije zabeleženo za {medicine} u to vreme."
+    },
+    "in_future": {
+      "message": "Vreme uzimanja leka {medicine} ne može biti u budućnosti."
+    },
+    "no_box": {
+      "message": "Podesite količinu u kutiji za {medicine} ili navedite količinu."
+    }
+  },
+  "services": {
+    "take": {
+      "name": "Uzmi",
+      "description": "Beleži dozu kao uzetu i oduzima je od zalihe.",
+      "fields": {
+        "medicine": {
+          "name": "Lek",
+          "description": "Njegov naziv."
+        },
+        "person": {
+          "name": "Osoba",
+          "description": "Potrebno samo kada više osoba ima lek s tim nazivom."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "Dan doze. Podrazumevano danas."
+        },
+        "time": {
+          "name": "Vreme",
+          "description": "Planirano vreme doze. Podrazumevano prva koja još čeka."
+        },
+        "taken_at": {
+          "name": "Uzeto u",
+          "description": "Kada je stvarno uzeto. Podrazumevano sada."
+        }
+      }
+    },
+    "skip": {
+      "name": "Preskoči",
+      "description": "Beleži dozu kao namerno preskočenu.",
+      "fields": {
+        "medicine": {
+          "name": "Lek",
+          "description": "Njegov naziv."
+        },
+        "person": {
+          "name": "Osoba",
+          "description": "Potrebno samo kada više osoba ima lek s tim nazivom."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "Dan doze. Podrazumevano danas."
+        },
+        "time": {
+          "name": "Vreme",
+          "description": "Planirano vreme doze. Podrazumevano prva koja još čeka."
+        }
+      }
+    },
+    "undo": {
+      "name": "Poništi",
+      "description": "Briše ono što je zabeleženo za dozu i vraća zalihu.",
+      "fields": {
+        "medicine": {
+          "name": "Lek",
+          "description": "Njegov naziv."
+        },
+        "person": {
+          "name": "Osoba",
+          "description": "Potrebno samo kada više osoba ima lek s tim nazivom."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "Dan doze. Podrazumevano danas."
+        },
+        "time": {
+          "name": "Vreme",
+          "description": "Planirano vreme doze. Podrazumevano poslednja zabeležena."
+        }
+      }
+    },
+    "refill": {
+      "name": "Dopuni",
+      "description": "Dodaje kutiju na zalihu.",
+      "fields": {
+        "medicine": {
+          "name": "Lek",
+          "description": "Njegov naziv."
+        },
+        "person": {
+          "name": "Osoba",
+          "description": "Potrebno samo kada više osoba ima lek s tim nazivom."
+        },
+        "quantity": {
+          "name": "Količina",
+          "description": "Šta se dodaje. Podrazumevano količina u kutiji."
+        }
+      }
+    }
+  }
+}

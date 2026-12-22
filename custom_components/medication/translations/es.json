@@ -1,0 +1,289 @@
+{
+  "title": "Medicación",
+  "config": {
+    "step": {
+      "user": {
+        "title": "¿Quién lo toma?",
+        "description": "Una entrada por persona o mascota. Los medicamentos se añaden después, en la página de la integración.",
+        "data": {
+          "name": "Nombre",
+          "kind": "Persona o mascota",
+          "grace": "Olvidada después de"
+        },
+        "data_description": {
+          "grace": "Cuánto tiempo después de su hora una toma cuenta como olvidada."
+        }
+      },
+      "reconfigure": {
+        "title": "Cambiar esta persona",
+        "data": {
+          "name": "Nombre",
+          "kind": "Persona o mascota",
+          "grace": "Olvidada después de"
+        },
+        "data_description": {
+          "grace": "Cuánto tiempo después de su hora una toma cuenta como olvidada."
+        }
+      }
+    },
+    "error": {
+      "no_name": "Escribe un nombre.",
+      "name_exists": "Este nombre ya está en uso."
+    },
+    "abort": {
+      "reconfigure_successful": "Cambios guardados."
+    }
+  },
+  "config_subentries": {
+    "medicine": {
+      "entry_type": "Medicamento",
+      "initiate_flow": {
+        "user": "Añadir un medicamento",
+        "reconfigure": "Cambiar el medicamento"
+      },
+      "step": {
+        "user": {
+          "title": "Añadir un medicamento",
+          "description": "Copia la receta o el prospecto: la integración recuerda y registra, no comprueba las dosis.",
+          "data": {
+            "name": "Medicamento",
+            "form": "Forma",
+            "dose": "Dosis",
+            "times": "Horas",
+            "days": "Días",
+            "note": "Nota",
+            "start": "Primer día",
+            "end": "Último día",
+            "amount": "Se descuenta de las existencias en cada toma",
+            "box": "Cantidad por caja",
+            "low_days": "Existencias bajas por debajo de (días)",
+            "stock": "Cantidad actual en existencias"
+          },
+          "data_description": {
+            "dose": "Tal como se lee en la tarjeta, por ejemplo: 1 comprimido.",
+            "times": "Una hora por línea, por ejemplo 08:00.",
+            "note": "Por ejemplo: con la comida.",
+            "stock": "Déjalo vacío para no seguir las existencias."
+          }
+        },
+        "reconfigure": {
+          "title": "Cambiar el medicamento",
+          "data": {
+            "name": "Medicamento",
+            "form": "Forma",
+            "dose": "Dosis",
+            "times": "Horas",
+            "days": "Días",
+            "note": "Nota",
+            "start": "Primer día",
+            "end": "Último día",
+            "amount": "Se descuenta de las existencias en cada toma",
+            "box": "Cantidad por caja",
+            "low_days": "Existencias bajas por debajo de (días)",
+            "paused": "En pausa"
+          },
+          "data_description": {
+            "dose": "Tal como se lee en la tarjeta, por ejemplo: 1 comprimido.",
+            "times": "Una hora por línea, por ejemplo 08:00.",
+            "note": "Por ejemplo: con la comida.",
+            "paused": "No se espera ninguna toma mientras el medicamento está en pausa."
+          }
+        }
+      },
+      "error": {
+        "no_name": "Escribe un nombre.",
+        "name_exists": "Este nombre ya está en uso.",
+        "bad_time": "Escribe horas como 08:00.",
+        "no_day": "Elige al menos un día.",
+        "end_before_start": "El último día es anterior al primero."
+      },
+      "abort": {
+        "reconfigure_successful": "Cambios guardados."
+      }
+    }
+  },
+  "selector": {
+    "kind": {
+      "options": {
+        "person": "Persona",
+        "pet": "Mascota"
+      }
+    },
+    "form": {
+      "options": {
+        "tablet": "Comprimido",
+        "capsule": "Cápsula",
+        "drops": "Gotas",
+        "syrup": "Jarabe",
+        "injection": "Inyección",
+        "inhaler": "Inhalador",
+        "patch": "Parche",
+        "cream": "Crema",
+        "other": "Otro"
+      }
+    },
+    "days": {
+      "options": {
+        "mon": "Lunes",
+        "tue": "Martes",
+        "wed": "Miércoles",
+        "thu": "Jueves",
+        "fri": "Viernes",
+        "sat": "Sábado",
+        "sun": "Domingo"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "take": {
+        "name": "{medicine} tomado"
+      }
+    },
+    "number": {
+      "stock": {
+        "name": "Existencias de {medicine}"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Estado",
+        "state": {
+          "missed": "Olvidada",
+          "due": "Por tomar",
+          "upcoming": "Más tarde hoy",
+          "done": "Todo tomado",
+          "nothing": "Nada hoy"
+        }
+      },
+      "next_dose": {
+        "name": "Próxima toma"
+      },
+      "taken_today": {
+        "name": "Tomado hoy"
+      },
+      "adherence": {
+        "name": "Tomado en 30 días"
+      },
+      "days_left": {
+        "name": "Días restantes de {medicine}"
+      }
+    }
+  },
+  "exceptions": {
+    "no_person": {
+      "message": "Nadie se llama {person}."
+    },
+    "no_medicine": {
+      "message": "Ningún medicamento se llama {medicine}."
+    },
+    "several_medicines": {
+      "message": "Varias personas tienen {medicine}: añade la persona."
+    },
+    "no_dose": {
+      "message": "No hay ninguna toma de {medicine} que registrar a esa hora."
+    },
+    "already_taken": {
+      "message": "Esta toma de {medicine} ya está registrada."
+    },
+    "nothing_recorded": {
+      "message": "No hay nada registrado de {medicine} a esa hora."
+    },
+    "in_future": {
+      "message": "La hora en que se tomó {medicine} no puede estar en el futuro."
+    },
+    "no_box": {
+      "message": "Indica la cantidad por caja de {medicine} o da una cantidad."
+    }
+  },
+  "services": {
+    "take": {
+      "name": "Tomar",
+      "description": "Registra una toma y la descuenta de las existencias.",
+      "fields": {
+        "medicine": {
+          "name": "Medicamento",
+          "description": "Su nombre."
+        },
+        "person": {
+          "name": "Persona",
+          "description": "Solo hace falta cuando varias personas tienen un medicamento con ese nombre."
+        },
+        "date": {
+          "name": "Fecha",
+          "description": "El día de la toma. Hoy por defecto."
+        },
+        "time": {
+          "name": "Hora",
+          "description": "La hora prevista de la toma. Por defecto, la primera pendiente."
+        },
+        "taken_at": {
+          "name": "Tomado a las",
+          "description": "Cuándo se tomó realmente. Ahora por defecto."
+        }
+      }
+    },
+    "skip": {
+      "name": "Omitir",
+      "description": "Registra una toma como omitida a propósito.",
+      "fields": {
+        "medicine": {
+          "name": "Medicamento",
+          "description": "Su nombre."
+        },
+        "person": {
+          "name": "Persona",
+          "description": "Solo hace falta cuando varias personas tienen un medicamento con ese nombre."
+        },
+        "date": {
+          "name": "Fecha",
+          "description": "El día de la toma. Hoy por defecto."
+        },
+        "time": {
+          "name": "Hora",
+          "description": "La hora prevista de la toma. Por defecto, la primera pendiente."
+        }
+      }
+    },
+    "undo": {
+      "name": "Deshacer",
+      "description": "Olvida lo registrado para una toma y devuelve las existencias.",
+      "fields": {
+        "medicine": {
+          "name": "Medicamento",
+          "description": "Su nombre."
+        },
+        "person": {
+          "name": "Persona",
+          "description": "Solo hace falta cuando varias personas tienen un medicamento con ese nombre."
+        },
+        "date": {
+          "name": "Fecha",
+          "description": "El día de la toma. Hoy por defecto."
+        },
+        "time": {
+          "name": "Hora",
+          "description": "La hora prevista de la toma. Por defecto, la última registrada."
+        }
+      }
+    },
+    "refill": {
+      "name": "Reponer",
+      "description": "Añade una caja a las existencias.",
+      "fields": {
+        "medicine": {
+          "name": "Medicamento",
+          "description": "Su nombre."
+        },
+        "person": {
+          "name": "Persona",
+          "description": "Solo hace falta cuando varias personas tienen un medicamento con ese nombre."
+        },
+        "quantity": {
+          "name": "Cantidad",
+          "description": "Lo que se añade. Por defecto, la cantidad por caja."
+        }
+      }
+    }
+  }
+}

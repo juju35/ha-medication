@@ -1,0 +1,15 @@
+{
+  "domain": "medication",
+  "name": "Medication",
+  "after_dependencies": ["lovelace"],
+  "categories": ["health_wellbeing"],
+  "codeowners": ["@juju35"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http", "websocket_api"],
+  "documentation": "https://github.com/juju35/ha-medication",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/juju35/ha-medication/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}
