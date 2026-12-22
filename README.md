@@ -16,7 +16,14 @@ Home Assistant integration that follows the **medicines of the family and the pe
 
 [![Open your Home Assistant instance and open a repository inside the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-medication&category=integration)
 
-<img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-due.png" alt="medication-card" width="400">
+| Card | Type | What it shows |
+|---|---|---|
+| [Medication](#card) | `custom:medication-card` | The next dose with its *Taken* button, the week as a pillbox, the missed doses to check, the stock about to run out; folded: every stock and the last 30 days. A ring per person when several are followed. |
+| [Medication mini](#mini-card) | `custom:medication-mini-card` | The header and the dose to take with its button, or the day in figures, with a zoom to the full card. |
+
+| Next dose | A compartment opened |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-due.png" alt="Next dose" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-cell.png" alt="A compartment opened" width="380"> |
 
 > [!IMPORTANT]
 > Medication reminds and records. It is not a medical device: it does not check doses, interactions or the prescription, and it must not be the only safeguard of a vital treatment.
@@ -66,7 +73,9 @@ If your dashboards are in YAML mode, the cards are loaded on every page without 
 
 ### Manual
 
-Copy `custom_components/medication/` to `/config/custom_components/medication/`, then restart Home Assistant.
+1. Download `medication.zip` from the [latest release](https://github.com/juju35/ha-medication/releases/latest) (the repository alone does not hold the built cards)
+2. Unzip it into `/config/custom_components/medication/`
+3. Restart Home Assistant
 <!-- ha-marketplace:exclude-end -->
 
 ## Configuration
@@ -110,61 +119,41 @@ type: custom:medication-mini-card
 show_names: false
 ```
 
-| Option | Default | Description |
+| Option | Type | Default | Description |
+|---|---|---|---|
+| `person` | string or list | everyone | Both: a name, or a list of names in YAML |
+| `shopping_list` | string | | Both: the to-do list a medicine running low can be sent to |
+| `title` | string | Medication (translated) | Both: title of the card |
+| `show_title` | boolean | `true` | Both: show the title |
+| `show_subtitle` | boolean | `true` | Both: the next dose under the title |
+| `show_names` | boolean | `true` | Both: `false` hides the names, doses and notes of the medicines |
+| `show_week` | boolean | `true` | Both: the pillbox |
+| `show_stock` | boolean | `true` | Both: the stock |
+| `show_history` | boolean | `true` | Both: the last 30 days |
+| `navigation_path` | string | | Both: a tap on the header opens this dashboard path |
+| `illustration` | boolean | `true` | Both: the illustrated header |
+| `illustration_theme` | string | `auto` | Both: `auto` (Home Assistant's theme), `day` or `night` |
+| `animations` | boolean | `true` | Both: the ring of today's compartment |
+| `zoom` | boolean | `true` | Mini card: the zoom button |
+| `language` | string | Home Assistant's | Both: force a language of the card |
+
+### Entities
+
+One device per person. The names below are for *Alex* and *Vitamin D*, in English; the ids follow the language of Home Assistant.
+
+| Entity | What it gives | Attributes |
 |---|---|---|
-| `person` | everyone | Both: a name, or a list of names in YAML |
-| `shopping_list` | | Both: the to-do list a medicine running low can be sent to |
-| `title` | Medication (translated) | Both: title of the card |
-| `show_title` | `true` | Both: show the title |
-| `show_subtitle` | `true` | Both: the next dose under the title |
-| `show_names` | `true` | Both: `false` hides the names, doses and notes of the medicines |
-| `show_week` | `true` | Both: the pillbox |
-| `show_stock` | `true` | Both: the stock |
-| `show_history` | `true` | Both: the last 30 days |
-| `navigation_path` | | Both: a tap on the header opens this dashboard path |
-| `illustration` | `true` | Both: the illustrated header |
-| `illustration_theme` | `auto` | Both: `auto` (Home Assistant's theme), `day` or `night` |
-| `animations` | `true` | Both: the ring of today's compartment |
-| `zoom` | `true` | Mini card: the zoom button |
-| `language` | Home Assistant's | Both: force a language of the card |
+| `sensor.alex_status` | The day in one word: `missed`, `due`, `upcoming`, `done` or `nothing` |  |
+| `sensor.alex_next_dose` | When the next dose is planned (the one due now first) | `medicine`, `dose`, `note` |
+| `sensor.alex_taken_today` | Doses taken today | `total` |
+| `sensor.alex_taken_over_30_days` | Share of the doses taken (%) |  |
+| `button.alex_vitamin_d_taken` | Records the dose to take now |  |
+| `number.alex_vitamin_d_stock` | What is left, to correct after counting it |  |
+| `sensor.alex_vitamin_d_days_left` | How many days the stock covers | `until` |
 
-### Screenshots
+### Diagnostics
 
-| Next dose | Missed | All taken |
-|---|---|---|
-| <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-due.png" alt="Next dose" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-missed.png" alt="Missed" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-done.png" alt="All taken" width="380"> |
-| <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-due-dark.png" alt="Next dose, dark" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-missed-dark.png" alt="Missed, dark" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-done-dark.png" alt="All taken, dark" width="380"> |
-
-| A compartment | Stock | Last 30 days |
-|---|---|---|
-| <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-cell.png" alt="A compartment" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-stock.png" alt="Stock" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-history.png" alt="Last 30 days" width="380"> |
-| <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-cell-dark.png" alt="A compartment, dark" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-stock-dark.png" alt="Stock, dark" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-history-dark.png" alt="Last 30 days, dark" width="380"> |
-
-| Names hidden | Narrow |
-|---|---|
-| <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-masked.png" alt="Names hidden" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-narrow.png" alt="Narrow" width="300"> |
-| <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-masked-dark.png" alt="Names hidden, dark" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-narrow-dark.png" alt="Narrow, dark" width="300"> |
-
-### Mini card
-
-| Next dose | Missed |
-|---|---|
-| <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-mini-due.png" alt="Next dose" width="320"> | <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-mini-missed.png" alt="Missed" width="320"> |
-| <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-mini-due-dark.png" alt="Next dose, dark" width="320"> | <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-mini-missed-dark.png" alt="Missed, dark" width="320"> |
-
-| All taken | Zoomed in |
-|---|---|
-| <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-mini-done.png" alt="All taken" width="320"> | <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-mini-zoom.png" alt="Zoomed in" width="320"> |
-| <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-mini-done-dark.png" alt="All taken, dark" width="320"> | <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-mini-zoom-dark.png" alt="Zoomed in, dark" width="320"> |
-
-### Animations
-
-While a dose is due, today's compartment rings on the illustrated pillbox (still with `animations: false`, or when the system asks for reduced motion). Nothing moves otherwise.
-
-| A dose is due |
-|---|
-| <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-ring.gif" alt="A dose is due" width="400"> |
-| <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-ring-dark.gif" alt="A dose is due, dark" width="400"> |
+**Settings → Devices & services → Medication → ⋮ → Download diagnostics** gives the schedule, the statuses and the counts. The names of the people and the medicines, the doses and the notes are left out: the file can be attached to an issue.
 
 ## Reminders
 
@@ -237,7 +226,53 @@ data:
   quantity: 60            # the quantity in a box when left out
 ```
 
+| Field | Actions | Description |
+|---|---|---|
+| `medicine` | all, required | Its name (or its id, as the events give it) |
+| `person` | all | Only needed when several people have a medicine of that name |
+| `date`, `time` | `take`, `skip`, `undo` | The planned day (today by default) and time of the dose |
+| `taken_at` | `take` | When it was really taken, now by default; on a dose already taken, corrects its time |
+| `quantity` | `refill` | What is added, the quantity in a box by default |
+
 Without a time, `take` and `skip` record the dose due now, else one missed today, else the next one when it is less than an hour away, so that a second tap never records tonight's dose.
+
+## Screenshots
+
+| Next dose | Missed | All taken |
+|---|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-due.png" alt="Next dose" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-missed.png" alt="Missed" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-done.png" alt="All taken" width="380"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-due-dark.png" alt="Next dose, dark" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-missed-dark.png" alt="Missed, dark" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-done-dark.png" alt="All taken, dark" width="380"> |
+
+| A compartment | Stock | Last 30 days |
+|---|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-cell.png" alt="A compartment" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-stock.png" alt="Stock" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-history.png" alt="Last 30 days" width="380"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-cell-dark.png" alt="A compartment, dark" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-stock-dark.png" alt="Stock, dark" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-history-dark.png" alt="Last 30 days, dark" width="380"> |
+
+| Names hidden | Narrow |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-masked.png" alt="Names hidden" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-narrow.png" alt="Narrow" width="300"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-masked-dark.png" alt="Names hidden, dark" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-narrow-dark.png" alt="Narrow, dark" width="300"> |
+
+### Mini card
+
+| Next dose | Missed |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-mini-due.png" alt="Next dose" width="320"> | <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-mini-missed.png" alt="Missed" width="320"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-mini-due-dark.png" alt="Next dose, dark" width="320"> | <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-mini-missed-dark.png" alt="Missed, dark" width="320"> |
+
+| All taken | Zoomed in |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-mini-done.png" alt="All taken" width="320"> | <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-mini-zoom.png" alt="Zoomed in" width="320"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-mini-done-dark.png" alt="All taken, dark" width="320"> | <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-mini-zoom-dark.png" alt="Zoomed in, dark" width="320"> |
+
+### Animations
+
+While a dose is due, today's compartment rings on the illustrated pillbox (still with `animations: false`, or when the system asks for reduced motion). Nothing moves otherwise.
+
+| A dose is due |
+|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-ring.gif" alt="A dose is due" width="400"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-medication/main/screenshots/medication-ring-dark.gif" alt="A dose is due, dark" width="400"> |
 
 ## How it works
 
