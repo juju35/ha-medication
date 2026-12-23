@@ -8,10 +8,12 @@
         "data": {
           "name": "Nome",
           "kind": "Pessoa ou animal",
-          "grace": "Falhada após"
+          "grace": "Falhada após",
+          "users": "Apenas para"
         },
         "data_description": {
-          "grace": "Quanto tempo depois da hora uma toma conta como falhada."
+          "grace": "Quanto tempo depois da hora uma toma conta como falhada.",
+          "users": "Os utilizadores que podem ver e registar as tomas nos cartões e com as ações, além dos administradores. Deixar vazio para todos."
         }
       },
       "reconfigure": {
@@ -19,10 +21,12 @@
         "data": {
           "name": "Nome",
           "kind": "Pessoa ou animal",
-          "grace": "Falhada após"
+          "grace": "Falhada após",
+          "users": "Apenas para"
         },
         "data_description": {
-          "grace": "Quanto tempo depois da hora uma toma conta como falhada."
+          "grace": "Quanto tempo depois da hora uma toma conta como falhada.",
+          "users": "Os utilizadores que podem ver e registar as tomas nos cartões e com as ações, além dos administradores. Deixar vazio para todos."
         }
       }
     },

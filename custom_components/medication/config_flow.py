@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from typing import Any
 
 import voluptuous as vol
@@ -13,13 +14,14 @@ from homeassistant.config_entries import (
     SubentryFlowResult,
 )
 from homeassistant.const import CONF_NAME
-from homeassistant.core import callback
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.selector import (
     BooleanSelector,
     DateSelector,
     NumberSelector,
     NumberSelectorConfig,
     NumberSelectorMode,
+    SelectOptionDict,
     SelectSelector,
     SelectSelectorConfig,
     SelectSelectorMode,
@@ -42,6 +44,7 @@ from .const import (
     CONF_START,
     CONF_STOCK,
     CONF_TIMES,
+    CONF_USERS,
     DAYS,
     DEFAULT_GRACE,
     DEFAULT_LOW_DAYS,
@@ -72,6 +75,21 @@ PERSON_SCHEMA = vol.Schema(
         vol.Required(CONF_GRACE, default=DEFAULT_GRACE): _number(MIN_GRACE, MAX_GRACE, 5, "min"),
     }
 )
+
+
+async def _person_schema(hass: HomeAssistant, kept: Iterable[str] = ()) -> vol.Schema:
+    """The person's fields, with the users of this Home Assistant (a user removed since stays listed by id)."""
+    users = {
+        user.id: user.name or user.id
+        for user in await hass.auth.async_get_users()
+        if user.is_active and not user.system_generated
+    }
+    options = [
+        SelectOptionDict(value=user_id, label=users.get(user_id, user_id)) for user_id in dict.fromkeys([*users, *kept])
+    ]
+    config = SelectSelectorConfig(options=options, multiple=True, mode=SelectSelectorMode.DROPDOWN)
+    return PERSON_SCHEMA.extend({vol.Optional(CONF_USERS): SelectSelector(config)})
+
 
 MEDICINE_FIELDS = {
     vol.Required(CONF_NAME): TextSelector(),
@@ -127,7 +145,9 @@ class MedicationConfigFlow(ConfigFlow, domain=DOMAIN):
             else:
                 return self.async_create_entry(title=name, data=_person(user_input))
         return self.async_show_form(
-            step_id="user", data_schema=self.add_suggested_values_to_schema(PERSON_SCHEMA, user_input), errors=errors
+            step_id="user",
+            data_schema=self.add_suggested_values_to_schema(await _person_schema(self.hass), user_input),
+            errors=errors,
         )
 
     async def async_step_reconfigure(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
@@ -146,12 +166,19 @@ class MedicationConfigFlow(ConfigFlow, domain=DOMAIN):
                 return self.async_abort(reason="reconfigure_successful")
         values = user_input or {CONF_NAME: entry.title, **entry.data}
         return self.async_show_form(
-            step_id="reconfigure", data_schema=self.add_suggested_values_to_schema(PERSON_SCHEMA, values), errors=errors
+            step_id="reconfigure",
+            data_schema=self.add_suggested_values_to_schema(
+                await _person_schema(self.hass, entry.data.get(CONF_USERS, ())), values
+            ),
+            errors=errors,
         )
 
 
 def _person(user_input: dict[str, Any]) -> dict[str, Any]:
-    return {CONF_KIND: user_input[CONF_KIND], CONF_GRACE: int(user_input[CONF_GRACE])}
+    data = {CONF_KIND: user_input[CONF_KIND], CONF_GRACE: int(user_input[CONF_GRACE])}
+    if users := user_input.get(CONF_USERS):
+        data[CONF_USERS] = users
+    return data
 
 
 class MedicineFlow(ConfigSubentryFlow):

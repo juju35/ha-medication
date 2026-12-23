@@ -32,5 +32,6 @@ class StockNumber(MedicationEntity, NumberEntity):
         return self.manager.stock(self.medicine.id)
 
     async def async_set_native_value(self, value: float) -> None:
+        await self._check_user()
         assert self.medicine is not None
         self.manager.async_set_stock(self.medicine, value)

@@ -4,10 +4,11 @@ import json
 from datetime import timedelta
 
 import pytest
-from homeassistant.exceptions import ServiceValidationError
+from homeassistant.core import Context
+from homeassistant.exceptions import ServiceValidationError, Unauthorized
 from homeassistant.helpers import entity_registry as er
 from homeassistant.util import dt as dt_util
-from pytest_homeassistant_custom_component.common import async_fire_time_changed
+from pytest_homeassistant_custom_component.common import MockUser, async_fire_time_changed
 
 from custom_components.medication.const import DOMAIN
 from custom_components.medication.diagnostics import async_get_config_entry_diagnostics
@@ -136,3 +137,41 @@ async def test_diagnostics_name_nobody(hass):
     for private in ("Alex", "Iron", "with the meal", "1 capsule", IRON):
         assert private not in text
     assert "medicine_1" in text
+
+
+async def test_a_person_kept_to_some_users(hass, hass_ws_client, hass_admin_user, hass_read_only_user):
+    alex, sam = person(medicine("Iron", IRON)), person(medicine("Magnesium", MAGNESIUM), name="Sam", entry_id="sam")
+    await setup(hass, alex)
+    await setup(hass, sam)
+    hass.config_entries.async_update_entry(alex, data={**alex.data, "users": [hass_admin_user.id]})
+    await hass.async_block_till_done()
+
+    async def take(user, name="Iron"):
+        context = Context(user_id=user and user.id)
+        await hass.services.async_call(DOMAIN, "take", {"medicine": name}, blocking=True, context=context)
+
+    with pytest.raises(ServiceValidationError):
+        await take(hass_read_only_user)
+    await take(hass_read_only_user, "Magnesium")
+    button = er.async_get(hass).async_get_entity_id("button", DOMAIN, f"{IRON}_take")
+    user = MockUser(name="Other", groups=hass_admin_user.groups[:0]).add_to_hass(hass)
+    user.mock_policy({"entities": True})
+    with pytest.raises(Unauthorized):
+        await hass.services.async_call(
+            "button", "press", {"entity_id": button}, blocking=True, context=Context(user_id=user.id)
+        )
+    await take(None)
+
+    client = await hass_ws_client(hass)
+
+    async def seen():
+        await client.send_json_auto_id({"type": "medication/subscribe"})
+        assert (await client.receive_json())["success"]
+        return [shown["name"] for shown in (await client.receive_json())["event"]["people"]]
+
+    hass_admin_user.groups = []
+    assert await seen() == ["Alex", "Sam"], "named in the setting"
+    hass.config_entries.async_update_entry(alex, data={**alex.data, "users": [hass_read_only_user.id]})
+    await hass.async_block_till_done()
+    client = await hass_ws_client(hass)
+    assert await seen() == ["Sam"]

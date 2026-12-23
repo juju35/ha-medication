@@ -8,10 +8,12 @@
         "data": {
           "name": "Ime",
           "kind": "Oseba ali ljubljenček",
-          "grace": "Zamujeno po"
+          "grace": "Zamujeno po",
+          "users": "Samo za"
         },
         "data_description": {
-          "grace": "Koliko časa po svoji uri odmerek velja za zamujenega."
+          "grace": "Koliko časa po svoji uri odmerek velja za zamujenega.",
+          "users": "Uporabniki, ki lahko poleg skrbnikov vidijo in beležijo odmerke na karticah in z dejanji. Pustite prazno za vse."
         }
       },
       "reconfigure": {
@@ -19,10 +21,12 @@
         "data": {
           "name": "Ime",
           "kind": "Oseba ali ljubljenček",
-          "grace": "Zamujeno po"
+          "grace": "Zamujeno po",
+          "users": "Samo za"
         },
         "data_description": {
-          "grace": "Koliko časa po svoji uri odmerek velja za zamujenega."
+          "grace": "Koliko časa po svoji uri odmerek velja za zamujenega.",
+          "users": "Uporabniki, ki lahko poleg skrbnikov vidijo in beležijo odmerke na karticah in z dejanji. Pustite prazno za vse."
         }
       }
     },

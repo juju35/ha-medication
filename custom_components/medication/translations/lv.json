@@ -8,10 +8,12 @@
         "data": {
           "name": "Vārds",
           "kind": "Persona vai mājdzīvnieks",
-          "grace": "Izlaists pēc"
+          "grace": "Izlaists pēc",
+          "users": "Tikai šiem"
         },
         "data_description": {
-          "grace": "Cik ilgi pēc sava laika deva skaitās izlaista."
+          "grace": "Cik ilgi pēc sava laika deva skaitās izlaista.",
+          "users": "Lietotāji, kuri papildus administratoriem var redzēt un atzīmēt devas kartītēs un ar darbībām. Atstājiet tukšu, lai atļautu visiem."
         }
       },
       "reconfigure": {
@@ -19,10 +21,12 @@
         "data": {
           "name": "Vārds",
           "kind": "Persona vai mājdzīvnieks",
-          "grace": "Izlaists pēc"
+          "grace": "Izlaists pēc",
+          "users": "Tikai šiem"
         },
         "data_description": {
-          "grace": "Cik ilgi pēc sava laika deva skaitās izlaista."
+          "grace": "Cik ilgi pēc sava laika deva skaitās izlaista.",
+          "users": "Lietotāji, kuri papildus administratoriem var redzēt un atzīmēt devas kartītēs un ar darbībām. Atstājiet tukšu, lai atļautu visiem."
         }
       }
     },

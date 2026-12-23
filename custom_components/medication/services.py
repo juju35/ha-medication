@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Awaitable, Callable
 
 import voluptuous as vol
 from homeassistant.config_entries import ConfigEntryState
@@ -36,14 +36,20 @@ SCHEMAS = {
 }
 
 
-def _find(hass: HomeAssistant, call: ServiceCall) -> tuple[MedicationManager, Medicine]:
-    """The medicine a call is about; the person is only needed when two of them have a medicine of that name."""
+async def _find(hass: HomeAssistant, call: ServiceCall) -> tuple[MedicationManager, Medicine]:
+    """The medicine a call is about; the person is only needed when two of them have a medicine of that name.
+
+    The people kept from the user who calls are not found. Automations run without a user and find everyone.
+    """
+    user_id = call.context.user_id
+    user = await hass.auth.async_get_user(user_id) if user_id else None
     person = call.data.get(ATTR_PERSON)
     wanted = call.data[ATTR_MEDICINE]
     managers = [
         entry.runtime_data
         for entry in hass.config_entries.async_entries(DOMAIN)
         if entry.state is ConfigEntryState.LOADED
+        and (user_id is None or entry.runtime_data.open_to(user))
         and (not person or person == entry.entry_id or person.strip().casefold() == entry.title.casefold())
     ]
     if person and not managers:
@@ -68,27 +74,23 @@ def async_register(hass: HomeAssistant) -> None:
         at = call.data.get(ATTR_TIME)
         return {"day": call.data.get(ATTR_DATE), "at": at.strftime("%H:%M") if at else None}
 
-    @callback
-    def take(call: ServiceCall) -> None:
-        manager, medicine = _find(hass, call)
+    async def take(call: ServiceCall) -> None:
+        manager, medicine = await _find(hass, call)
         manager.async_take(medicine, **dose(call), taken_at=call.data.get(ATTR_TAKEN_AT))
 
-    @callback
-    def skip(call: ServiceCall) -> None:
-        manager, medicine = _find(hass, call)
+    async def skip(call: ServiceCall) -> None:
+        manager, medicine = await _find(hass, call)
         manager.async_skip(medicine, **dose(call))
 
-    @callback
-    def undo(call: ServiceCall) -> None:
-        manager, medicine = _find(hass, call)
+    async def undo(call: ServiceCall) -> None:
+        manager, medicine = await _find(hass, call)
         manager.async_undo(medicine, **dose(call))
 
-    @callback
-    def refill(call: ServiceCall) -> None:
-        manager, medicine = _find(hass, call)
+    async def refill(call: ServiceCall) -> None:
+        manager, medicine = await _find(hass, call)
         manager.async_refill(medicine, call.data.get(ATTR_QUANTITY))
 
-    handlers: dict[str, Callable[[ServiceCall], None]] = {
+    handlers: dict[str, Callable[[ServiceCall], Awaitable[None]]] = {
         SERVICE_TAKE: take,
         SERVICE_SKIP: skip,
         SERVICE_UNDO: undo,

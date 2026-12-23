@@ -18,6 +18,9 @@ DEFAULT_GRACE: Final = 60
 MIN_GRACE: Final = 5
 MAX_GRACE: Final = 360
 
+# The users who may see and record the doses, besides the administrators (none given: everyone).
+CONF_USERS: Final = "users"
+
 # A medicine: a config subentry of its person.
 SUBENTRY_MEDICINE: Final = "medicine"
 CONF_FORM: Final = "form"

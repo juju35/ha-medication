@@ -8,10 +8,12 @@
         "data": {
           "name": "Nazwa",
           "kind": "Osoba lub zwierzę",
-          "grace": "Pominięte po"
+          "grace": "Pominięte po",
+          "users": "Tylko dla"
         },
         "data_description": {
-          "grace": "Ile czasu po swojej godzinie dawka liczy się jako pominięta."
+          "grace": "Ile czasu po swojej godzinie dawka liczy się jako pominięta.",
+          "users": "Użytkownicy, którzy oprócz administratorów mogą widzieć i zapisywać dawki na kartach i za pomocą akcji. Pozostaw puste dla wszystkich."
         }
       },
       "reconfigure": {
@@ -19,10 +21,12 @@
         "data": {
           "name": "Nazwa",
           "kind": "Osoba lub zwierzę",
-          "grace": "Pominięte po"
+          "grace": "Pominięte po",
+          "users": "Tylko dla"
         },
         "data_description": {
-          "grace": "Ile czasu po swojej godzinie dawka liczy się jako pominięta."
+          "grace": "Ile czasu po swojej godzinie dawka liczy się jako pominięta.",
+          "users": "Użytkownicy, którzy oprócz administratorów mogą widzieć i zapisywać dawki na kartach i za pomocą akcji. Pozostaw puste dla wszystkich."
         }
       }
     },

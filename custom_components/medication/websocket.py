@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 import voluptuous as vol
+from homeassistant.auth.models import User
 from homeassistant.components import websocket_api
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant, callback
@@ -23,9 +24,10 @@ def async_register(hass: HomeAssistant) -> None:
 
 
 @callback
-def people(hass: HomeAssistant) -> list[dict[str, Any]]:
-    """The people followed, in the order of their name."""
+def people(hass: HomeAssistant, user: User) -> list[dict[str, Any]]:
+    """The people a user may see, in the order of their name."""
     entries = [e for e in hass.config_entries.async_entries(DOMAIN) if e.state is ConfigEntryState.LOADED]
+    entries = [e for e in entries if e.runtime_data.open_to(user)]
     return [e.runtime_data.snapshot() for e in sorted(entries, key=lambda e: e.title.casefold())]
 
 
@@ -38,7 +40,7 @@ def ws_subscribe(hass: HomeAssistant, connection: websocket_api.ActiveConnection
     @callback
     def send() -> None:
         nonlocal last
-        current = people(hass)
+        current = people(hass, connection.user)
         # The clock is looked at every minute: only a real change is sent.
         if current != last:
             last = current

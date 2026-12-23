@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Features
+- **Only for**, in a person's settings: the users who may see and record their doses in the cards and with the actions, buttons and stock, besides the administrators. Empty, as before the update: everyone.
+
 ## 1.0.0 - 2026-12-22
 
 ### Features

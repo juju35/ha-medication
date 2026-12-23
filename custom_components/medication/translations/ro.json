@@ -8,10 +8,12 @@
         "data": {
           "name": "Nume",
           "kind": "Persoană sau animal",
-          "grace": "Ratată după"
+          "grace": "Ratată după",
+          "users": "Doar pentru"
         },
         "data_description": {
-          "grace": "Cât timp după ora ei o doză se consideră ratată."
+          "grace": "Cât timp după ora ei o doză se consideră ratată.",
+          "users": "Utilizatorii care pot vedea și înregistra dozele în carduri și cu acțiunile, pe lângă administratori. Lăsați gol pentru toți."
         }
       },
       "reconfigure": {
@@ -19,10 +21,12 @@
         "data": {
           "name": "Nume",
           "kind": "Persoană sau animal",
-          "grace": "Ratată după"
+          "grace": "Ratată după",
+          "users": "Doar pentru"
         },
         "data_description": {
-          "grace": "Cât timp după ora ei o doză se consideră ratată."
+          "grace": "Cât timp după ora ei o doză se consideră ratată.",
+          "users": "Utilizatorii care pot vedea și înregistra dozele în carduri și cu acțiunile, pe lângă administratori. Lăsați gol pentru toți."
         }
       }
     },

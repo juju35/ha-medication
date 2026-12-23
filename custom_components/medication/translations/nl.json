@@ -8,10 +8,12 @@
         "data": {
           "name": "Naam",
           "kind": "Persoon of huisdier",
-          "grace": "Gemist na"
+          "grace": "Gemist na",
+          "users": "Alleen voor"
         },
         "data_description": {
-          "grace": "Hoe lang na zijn tijd een inname als gemist telt."
+          "grace": "Hoe lang na zijn tijd een inname als gemist telt.",
+          "users": "De gebruikers die de innames in de kaarten en met de acties mogen zien en vastleggen, naast de beheerders. Leeg laten voor iedereen."
         }
       },
       "reconfigure": {
@@ -19,10 +21,12 @@
         "data": {
           "name": "Naam",
           "kind": "Persoon of huisdier",
-          "grace": "Gemist na"
+          "grace": "Gemist na",
+          "users": "Alleen voor"
         },
         "data_description": {
-          "grace": "Hoe lang na zijn tijd een inname als gemist telt."
+          "grace": "Hoe lang na zijn tijd een inname als gemist telt.",
+          "users": "De gebruikers die de innames in de kaarten en met de acties mogen zien en vastleggen, naast de beheerders. Leeg laten voor iedereen."
         }
       }
     },
