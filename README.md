@@ -308,7 +308,7 @@ Python tests live in `tests/` (pytest); the cards' JavaScript tests live in `tes
 
 1. Bump the version in `custom_components/medication/manifest.json`, `VERSION` in `custom_components/medication/const.py` and `MEDICATION_CARD_VERSION` in `src/medication-card/core.js`
 2. Add a `## <version> - <date>` section at the top of [CHANGELOG.md](https://github.com/juju35/ha-medication/blob/main/CHANGELOG.md)
-3. Merge a `feat` or `fix` pull request into `main`: the **Release** workflow creates the tag and the GitHub release with the changelog sections as notes
+3. Merge to `main`, then run the **Release** workflow by hand (`gh workflow run release.yml`): it creates the tag and the GitHub release with the changelog sections as notes
 
 ## Translations
 
