@@ -22,5 +22,6 @@ class TakeButton(MedicationEntity, ButtonEntity):
     """Records the dose to take now (or today's next one)."""
 
     async def async_press(self) -> None:
+        await self._check_user()
         assert self.medicine is not None
         self.manager.async_take(self.medicine)

@@ -8,10 +8,12 @@
         "data": {
           "name": "Nome",
           "kind": "Pessoa ou animal",
-          "grace": "Perdida após"
+          "grace": "Perdida após",
+          "users": "Somente para"
         },
         "data_description": {
-          "grace": "Quanto tempo depois do horário uma dose conta como perdida."
+          "grace": "Quanto tempo depois do horário uma dose conta como perdida.",
+          "users": "Os usuários que podem ver e registrar as doses nos cartões e com as ações, além dos administradores. Deixe vazio para todos."
         }
       },
       "reconfigure": {
@@ -19,10 +21,12 @@
         "data": {
           "name": "Nome",
           "kind": "Pessoa ou animal",
-          "grace": "Perdida após"
+          "grace": "Perdida após",
+          "users": "Somente para"
         },
         "data_description": {
-          "grace": "Quanto tempo depois do horário uma dose conta como perdida."
+          "grace": "Quanto tempo depois do horário uma dose conta como perdida.",
+          "users": "Os usuários que podem ver e registrar as doses nos cartões e com as ações, além dos administradores. Deixe vazio para todos."
         }
       }
     },

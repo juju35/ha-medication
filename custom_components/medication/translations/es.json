@@ -8,10 +8,12 @@
         "data": {
           "name": "Nombre",
           "kind": "Persona o mascota",
-          "grace": "Olvidada después de"
+          "grace": "Olvidada después de",
+          "users": "Solo para"
         },
         "data_description": {
-          "grace": "Cuánto tiempo después de su hora una toma cuenta como olvidada."
+          "grace": "Cuánto tiempo después de su hora una toma cuenta como olvidada.",
+          "users": "Los usuarios que pueden ver y registrar las tomas en las tarjetas y con las acciones, además de los administradores. Dejar vacío para todos."
         }
       },
       "reconfigure": {
@@ -19,10 +21,12 @@
         "data": {
           "name": "Nombre",
           "kind": "Persona o mascota",
-          "grace": "Olvidada después de"
+          "grace": "Olvidada después de",
+          "users": "Solo para"
         },
         "data_description": {
-          "grace": "Cuánto tiempo después de su hora una toma cuenta como olvidada."
+          "grace": "Cuánto tiempo después de su hora una toma cuenta como olvidada.",
+          "users": "Los usuarios que pueden ver y registrar las tomas en las tarjetas y con las acciones, además de los administradores. Dejar vacío para todos."
         }
       }
     },

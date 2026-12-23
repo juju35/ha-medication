@@ -8,10 +8,12 @@
         "data": {
           "name": "Navn",
           "kind": "Person eller kæledyr",
-          "grace": "Glemt efter"
+          "grace": "Glemt efter",
+          "users": "Kun for"
         },
         "data_description": {
-          "grace": "Hvor længe efter sit tidspunkt en dosis tæller som glemt."
+          "grace": "Hvor længe efter sit tidspunkt en dosis tæller som glemt.",
+          "users": "De brugere, der ud over administratorerne må se og registrere doserne i kortene og med handlingerne. Lad stå tomt for alle."
         }
       },
       "reconfigure": {
@@ -19,10 +21,12 @@
         "data": {
           "name": "Navn",
           "kind": "Person eller kæledyr",
-          "grace": "Glemt efter"
+          "grace": "Glemt efter",
+          "users": "Kun for"
         },
         "data_description": {
-          "grace": "Hvor længe efter sit tidspunkt en dosis tæller som glemt."
+          "grace": "Hvor længe efter sit tidspunkt en dosis tæller som glemt.",
+          "users": "De brugere, der ud over administratorerne må se og registrere doserne i kortene og med handlingerne. Lad stå tomt for alle."
         }
       }
     },

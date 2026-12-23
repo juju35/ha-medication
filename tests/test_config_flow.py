@@ -114,3 +114,15 @@ async def test_change_a_medicine_keeps_its_stock(hass):
     assert "note" not in subentry.data, "a field emptied is gone"
     assert entry.runtime_data.stock(IRON) == 12
     assert entry.runtime_data.medicines[IRON].paused
+
+
+async def test_the_users_a_person_is_kept_to(hass, hass_admin_user):
+    flow = await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_USER})
+    result = await hass.config_entries.flow.async_configure(flow["flow_id"], {**PERSON, "users": [hass_admin_user.id]})
+    assert result["data"]["users"] == [hass_admin_user.id]
+    flow = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": SOURCE_RECONFIGURE, "entry_id": result["result"].entry_id}
+    )
+    result = await hass.config_entries.flow.async_configure(flow["flow_id"], {**PERSON, "users": []})
+    assert result["reason"] == "reconfigure_successful"
+    assert "users" not in hass.config_entries.async_entries(DOMAIN)[0].data, "open to everyone again"

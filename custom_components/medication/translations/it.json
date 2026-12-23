@@ -8,10 +8,12 @@
         "data": {
           "name": "Nome",
           "kind": "Persona o animale",
-          "grace": "Saltata dopo"
+          "grace": "Saltata dopo",
+          "users": "Solo per"
         },
         "data_description": {
-          "grace": "Quanto tempo dopo la sua ora una dose conta come saltata."
+          "grace": "Quanto tempo dopo la sua ora una dose conta come saltata.",
+          "users": "Gli utenti che possono vedere e registrare le dosi nelle schede e con le azioni, oltre agli amministratori. Lasciare vuoto per tutti."
         }
       },
       "reconfigure": {
@@ -19,10 +21,12 @@
         "data": {
           "name": "Nome",
           "kind": "Persona o animale",
-          "grace": "Saltata dopo"
+          "grace": "Saltata dopo",
+          "users": "Solo per"
         },
         "data_description": {
-          "grace": "Quanto tempo dopo la sua ora una dose conta come saltata."
+          "grace": "Quanto tempo dopo la sua ora una dose conta come saltata.",
+          "users": "Gli utenti che possono vedere e registrare le dosi nelle schede e con le azioni, oltre agli amministratori. Lasciare vuoto per tutti."
         }
       }
     },

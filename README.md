@@ -84,7 +84,7 @@ If your dashboards are in YAML mode, the cards are loaded on every page without 
 
 [![Add integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=medication)
 
-1. **Settings → Devices & services → Add integration → Medication**: the name, a person or a pet, and after how long a dose counts as missed. Add one entry per person.
+1. **Settings → Devices & services → Add integration → Medication**: the name, a person or a pet, and after how long a dose counts as missed. Add one entry per person. **Only for** keeps a person to the users you choose, besides the administrators: the others do not see them in the cards and cannot record their doses. The entities themselves stay visible to every user, as Home Assistant has no right per entity in its interface.
 2. On the integration's page, **Add a medicine** under the person.
 
 | Field | Description |

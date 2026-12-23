@@ -8,10 +8,12 @@
         "data": {
           "name": "Név",
           "kind": "Személy vagy háziállat",
-          "grace": "Kimaradt ennyi idő után"
+          "grace": "Kimaradt ennyi idő után",
+          "users": "Csak nekik"
         },
         "data_description": {
-          "grace": "Mennyivel az időpontja után számít egy adag kimaradtnak."
+          "grace": "Mennyivel az időpontja után számít egy adag kimaradtnak.",
+          "users": "Azok a felhasználók, akik a rendszergazdákon kívül láthatják és rögzíthetik az adagokat a kártyákon és a műveletekkel. Hagyja üresen, ha mindenki."
         }
       },
       "reconfigure": {
@@ -19,10 +21,12 @@
         "data": {
           "name": "Név",
           "kind": "Személy vagy háziállat",
-          "grace": "Kimaradt ennyi idő után"
+          "grace": "Kimaradt ennyi idő után",
+          "users": "Csak nekik"
         },
         "data_description": {
-          "grace": "Mennyivel az időpontja után számít egy adag kimaradtnak."
+          "grace": "Mennyivel az időpontja után számít egy adag kimaradtnak.",
+          "users": "Azok a felhasználók, akik a rendszergazdákon kívül láthatják és rögzíthetik az adagokat a kártyákon és a műveletekkel. Hagyja üresen, ha mindenki."
         }
       }
     },

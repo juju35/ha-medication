@@ -8,10 +8,12 @@
         "data": {
           "name": "Ime",
           "kind": "Osoba ili ljubimac",
-          "grace": "Propušteno posle"
+          "grace": "Propušteno posle",
+          "users": "Samo za"
         },
         "data_description": {
-          "grace": "Koliko dugo posle svog vremena doza važi kao propuštena."
+          "grace": "Koliko dugo posle svog vremena doza važi kao propuštena.",
+          "users": "Korisnici koji, pored administratora, mogu da vide i beleže doze na karticama i pomoću radnji. Ostavite prazno za sve."
         }
       },
       "reconfigure": {
@@ -19,10 +21,12 @@
         "data": {
           "name": "Ime",
           "kind": "Osoba ili ljubimac",
-          "grace": "Propušteno posle"
+          "grace": "Propušteno posle",
+          "users": "Samo za"
         },
         "data_description": {
-          "grace": "Koliko dugo posle svog vremena doza važi kao propuštena."
+          "grace": "Koliko dugo posle svog vremena doza važi kao propuštena.",
+          "users": "Korisnici koji, pored administratora, mogu da vide i beleže doze na karticama i pomoću radnji. Ostavite prazno za sve."
         }
       }
     },

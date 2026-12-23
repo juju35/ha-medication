@@ -5,6 +5,7 @@ from __future__ import annotations
 from datetime import date, datetime, timedelta
 from typing import Any, TypedDict
 
+from homeassistant.auth.models import User
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import CALLBACK_TYPE, HomeAssistant, callback
 from homeassistant.exceptions import ServiceValidationError
@@ -17,6 +18,7 @@ from .const import (
     CONF_GRACE,
     CONF_KIND,
     CONF_STOCK,
+    CONF_USERS,
     DAY_DONE,
     DAY_DUE,
     DAY_MISSED,
@@ -117,6 +119,12 @@ class MedicationManager:
                 self._stock[sub.subentry_id] = float(sub.data[CONF_STOCK])
         self._check(now)
         self._save()
+
+    @callback
+    def open_to(self, user: User | None) -> bool:
+        """Whether a user may see and record this person's doses."""
+        users = self.entry.data.get(CONF_USERS)
+        return not users or (user is not None and (user.is_admin or user.id in users))
 
     @callback
     def async_start(self) -> CALLBACK_TYPE:

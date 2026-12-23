@@ -8,10 +8,12 @@
         "data": {
           "name": "Namn",
           "kind": "Person eller husdjur",
-          "grace": "Missad efter"
+          "grace": "Missad efter",
+          "users": "Endast för"
         },
         "data_description": {
-          "grace": "Hur länge efter sin tid en dos räknas som missad."
+          "grace": "Hur länge efter sin tid en dos räknas som missad.",
+          "users": "De användare som utöver administratörerna får se och registrera doserna i korten och med åtgärderna. Lämna tomt för alla."
         }
       },
       "reconfigure": {
@@ -19,10 +21,12 @@
         "data": {
           "name": "Namn",
           "kind": "Person eller husdjur",
-          "grace": "Missad efter"
+          "grace": "Missad efter",
+          "users": "Endast för"
         },
         "data_description": {
-          "grace": "Hur länge efter sin tid en dos räknas som missad."
+          "grace": "Hur länge efter sin tid en dos räknas som missad.",
+          "users": "De användare som utöver administratörerna får se och registrera doserna i korten och med åtgärderna. Lämna tomt för alla."
         }
       }
     },

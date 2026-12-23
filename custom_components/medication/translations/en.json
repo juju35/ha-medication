@@ -5,13 +5,13 @@
       "user": {
         "title": "Who takes it?",
         "description": "One entry per person or pet. The medicines are added next, on the integration's page.",
-        "data": { "name": "Name", "kind": "Person or pet", "grace": "Missed after" },
-        "data_description": { "grace": "How long after its time a dose counts as missed." }
+        "data": { "name": "Name", "kind": "Person or pet", "grace": "Missed after", "users": "Only for" },
+        "data_description": { "grace": "How long after its time a dose counts as missed.", "users": "The users who may see and record the doses in the cards and with the actions, besides the administrators. Leave empty for everyone." }
       },
       "reconfigure": {
         "title": "Change this person",
-        "data": { "name": "Name", "kind": "Person or pet", "grace": "Missed after" },
-        "data_description": { "grace": "How long after its time a dose counts as missed." }
+        "data": { "name": "Name", "kind": "Person or pet", "grace": "Missed after", "users": "Only for" },
+        "data_description": { "grace": "How long after its time a dose counts as missed.", "users": "The users who may see and record the doses in the cards and with the actions, besides the administrators. Leave empty for everyone." }
       }
     },
     "error": { "no_name": "Enter a name.", "name_exists": "This name is already used." },

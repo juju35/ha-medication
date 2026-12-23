@@ -8,10 +8,12 @@
         "data": {
           "name": "Meno",
           "kind": "Osoba alebo zviera",
-          "grace": "Zmeškané po"
+          "grace": "Zmeškané po",
+          "users": "Len pre"
         },
         "data_description": {
-          "grace": "Ako dlho po svojom čase sa dávka počíta ako zmeškaná."
+          "grace": "Ako dlho po svojom čase sa dávka počíta ako zmeškaná.",
+          "users": "Používatelia, ktorí okrem správcov môžu vidieť a zaznamenávať dávky na kartách a pomocou akcií. Nechajte prázdne pre všetkých."
         }
       },
       "reconfigure": {
@@ -19,10 +21,12 @@
         "data": {
           "name": "Meno",
           "kind": "Osoba alebo zviera",
-          "grace": "Zmeškané po"
+          "grace": "Zmeškané po",
+          "users": "Len pre"
         },
         "data_description": {
-          "grace": "Ako dlho po svojom čase sa dávka počíta ako zmeškaná."
+          "grace": "Ako dlho po svojom čase sa dávka počíta ako zmeškaná.",
+          "users": "Používatelia, ktorí okrem správcov môžu vidieť a zaznamenávať dávky na kartách a pomocou akcií. Nechajte prázdne pre všetkých."
         }
       }
     },
