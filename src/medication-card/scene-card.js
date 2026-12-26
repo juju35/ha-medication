@@ -235,8 +235,21 @@ export class ScCard extends RcCard {
     return `<${tag} class="ct t-${tone}"${id ? ` data-id="${rcEsc(id)}"` : ""}><span class="ci"><ha-icon icon="${rcEsc(icon)}"></ha-icon></span><span class="cx"><span class="cn">${rcEsc(name)}</span><span class="cs">${rcEsc(state)}</span></span>${end}</${tag}>`;
   }
 
+  // Writes the card, the same <ha-card> from one draw to the next: a new one stays empty until its own first render, a
+  // moment later, and measuring the status pill or giving the focus back in between would lay the page out without the
+  // card, which moves its scroll position.
+  _fill(className, html) {
+    const card = this.shadowRoot.querySelector("ha-card");
+    if (!card) {
+      this.shadowRoot.innerHTML = `<style>${RC_BASE_STYLES}${this.constructor.styles}</style><ha-card class="${className}">${html}</ha-card>`;
+      return;
+    }
+    card.className = className;
+    card.innerHTML = html;
+  }
+
   _shell(m, cls, html) {
-    this.shadowRoot.innerHTML = `<style>${RC_BASE_STYLES}${this.constructor.styles}</style><ha-card class="${cls} tone t-${this._tone(m)}${this._dark() ? " dk" : ""}">${html}</ha-card>`;
+    this._fill(`${cls} tone t-${this._tone(m)}${this._dark() ? " dk" : ""}`, html);
   }
 
   // The keyboard focus kept on the control that replaced the one redrawn (by its data-k).
