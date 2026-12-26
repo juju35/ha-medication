@@ -1,4 +1,4 @@
-// The page does not move when a card is drawn again (needs `npm run build`; skipped without Chromium): scrolled to its
+// The page does not move when a card is drawn again (needs `npm run build`; skipped without Chromium, but not in CI): scrolled to its
 // end, it stays there, although <ha-card> renders its slot after the card gives the focus back, and the focused button
 // keeps the focus. Without the browser's scroll anchoring, which hides the jump in Chromium.
 import assert from "node:assert/strict";
@@ -11,8 +11,11 @@ try {
   harness = await import("../scripts/screenshots/harness.mjs");
   mock = await import("../scripts/screenshots/mock.mjs");
 } catch {}
-const built = existsSync(new URL("../custom_components/medication/frontend/medication-card.js", import.meta.url));
-const browser = built ? await harness?.launch().catch(() => null) : null;
+const built = process.env.CI || existsSync(new URL("../custom_components/medication/frontend/medication-card.js", import.meta.url));
+const browser = built ? await harness?.launch().catch((err) => {
+  if (process.env.CI) throw err;
+  return null;
+}) : null;
 after(() => browser?.close());
 
 test("a redraw keeps the scroll position and the focus", { skip: !browser && "no Chromium or no build" }, async () => {
