@@ -1,5 +1,6 @@
 // Entry point: the cards' modules in their order. scripts/bundle.mjs concatenates them in this order into the single
 // classic script the cards ship as.
+import "./in-place-redraw.js";
 import "./card-picker.js";
 import "./core.js";
 import "./overviews.js";

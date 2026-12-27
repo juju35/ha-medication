@@ -2,6 +2,7 @@
 import { RC_HOLD_MS, RC_MOVE_PX, RC_REPEAT_MS } from "./core.js";
 import { rcBindNav, rcCall, rcLang, rcMoreInfo, rcPluralKey, rcT } from "./helpers.js";
 import { RC_BASE_STYLES } from "./common-styles.js";
+import { rcOn } from "./in-place-redraw.js";
 
 export class RcCard extends HTMLElement {
   static getStubConfig(hass) {
@@ -131,7 +132,7 @@ export class RcCard extends HTMLElement {
     let mode = null; // null | "hold" | "drag"
     let timer = null;
     let lastStep = 0;
-    el.addEventListener("pointerdown", (ev) => {
+    rcOn(el, "pointerdown", (ev) => {
       if (ev.button !== 0) return;
       start = { x: ev.clientX, y: ev.clientY };
       mode = null;
@@ -146,7 +147,7 @@ export class RcCard extends HTMLElement {
         onHold();
       }, RC_HOLD_MS);
     });
-    el.addEventListener("pointermove", (ev) => {
+    rcOn(el, "pointermove", (ev) => {
       if (!start || mode === "hold") return;
       const dx = ev.clientX - start.x;
       const dy = ev.clientY - start.y;
@@ -181,16 +182,16 @@ export class RcCard extends HTMLElement {
       this._released(!wasDrag);
     };
     // The mouse leaving the tile mid-press (no capture outside a drag) cancels it: neither a tap nor a hold.
-    el.addEventListener("pointerleave", () => {
+    rcOn(el, "pointerleave", () => {
       if (!start || mode) return;
       clearTimeout(timer);
       start = null;
       this._released();
     });
-    el.addEventListener("pointerup", (ev) => end(ev, false));
-    el.addEventListener("pointercancel", (ev) => end(ev, true));
-    el.addEventListener("contextmenu", (ev) => ev.preventDefault());
-    el.addEventListener("keydown", (ev) => {
+    rcOn(el, "pointerup", (ev) => end(ev, false));
+    rcOn(el, "pointercancel", (ev) => end(ev, true));
+    rcOn(el, "contextmenu", (ev) => ev.preventDefault());
+    rcOn(el, "keydown", (ev) => {
       if ((ev.key === "Enter" && ev.shiftKey) || ev.key === "ContextMenu") {
         ev.preventDefault();
         if (!ev.repeat) onHold();
@@ -205,7 +206,7 @@ export class RcCard extends HTMLElement {
       }
     });
     // The arrow released: the stepped level goes out now rather than after the pause.
-    el.addEventListener("keyup", (ev) => {
+    rcOn(el, "keyup", (ev) => {
       if (ev.key === "ArrowLeft" || ev.key === "ArrowRight") drag?.flush?.();
     });
   }
