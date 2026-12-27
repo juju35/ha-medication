@@ -9,6 +9,7 @@ import { MD_I18N } from "./i18n/tables.js";
 import { mdScene } from "./illustration.js";
 import { rcMini } from "./mini-cards.js";
 import { ScCard } from "./scene-card.js";
+import { rcOn } from "./in-place-redraw.js";
 
 // The time left before a dose is written again twice a minute.
 const MD_REFRESH = 30 * 1000;
@@ -354,7 +355,7 @@ export class MedicationCard extends ScCard {
   _bindAfter(root) {
     const person = this._items?.person?.id;
     const each = (sel, type, fn) => {
-      for (const el of root.querySelectorAll(sel) || []) el.addEventListener(type, () => fn(el));
+      for (const el of root.querySelectorAll(sel) || []) rcOn(el, type, () => fn(el));
     };
     each("[data-who]", "click", (el) => {
       this._who = el.dataset.who;

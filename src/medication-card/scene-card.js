@@ -7,6 +7,7 @@ import { RC_BASE_STYLES } from "./common-styles.js";
 import { rcBindNav, rcEsc, rcMoreInfo } from "./helpers.js";
 import { rcOutside, watchOutside } from "./overviews.js";
 import { rcZone } from "./zone.js";
+import { rcMorph, rcOn } from "./in-place-redraw.js";
 
 // The status pill's place, decided by measurement after each render and each new width (the same rule on every
 // card): on the title row, right after the title, only when the whole title and the pill's whole label fit there;
@@ -258,7 +259,7 @@ export class ScCard extends RcCard {
       return;
     }
     card.className = className;
-    card.innerHTML = html;
+    rcMorph(card, html);
   }
 
   _shell(m, cls, html) {
@@ -269,9 +270,9 @@ export class ScCard extends RcCard {
   _wire(key) {
     const root = this.shadowRoot;
     if (this._config.navigation_path) rcBindNav(root.querySelector(".head"), this._config.navigation_path);
-    for (const b of root.querySelectorAll("[data-id]") || []) b.addEventListener("click", () => rcMoreInfo(this, b.dataset.id));
+    for (const b of root.querySelectorAll("[data-id]") || []) rcOn(b, "click", () => rcMoreInfo(this, b.dataset.id));
     for (const b of root.querySelectorAll("[data-fold]") || [])
-      b.addEventListener("click", () => {
+      rcOn(b, "click", () => {
         const k = b.dataset.fold;
         if (!this._open.delete(k)) this._open.add(k);
         this._redraw();

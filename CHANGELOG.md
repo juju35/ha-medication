@@ -5,6 +5,7 @@
 ### Fixes
 - With the classic header (`illustration: false`), a page scrolled to its end no longer moves up when the card is drawn again.
 - On the mini card, the status pill is placed with the zoom button counted in: it no longer changes place after a drawing.
+- When a value changes, the card is updated in place instead of being written again: hover, focus, scroll and animations are kept.
 
 ## 1.1.1 - 2026-12-26
 
