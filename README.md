@@ -136,7 +136,7 @@ show_names: false
 | `navigation_path` | string | | Both: a tap on the header opens this dashboard path |
 | `illustration` | boolean | `true` | Both: the illustrated header |
 | `illustration_theme` | string | `auto` | Both: `auto` (Home Assistant's theme), `day` or `night` |
-| `animations` | boolean | `true` | Both: the ring of today's compartment |
+| `animations` | boolean | `true` | Both: the ring of today's compartment. `false` stops everything that moves in this card, its transitions too |
 | `zoom` | boolean | `true` | Mini card: the zoom button |
 | `language` | string | Home Assistant's | Both: force a language of the card |
 
