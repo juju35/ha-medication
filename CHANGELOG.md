@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.4 - 2027-01-02
 
 ### Fixes
 - On the days the clock changes, a dose is due and missed after the right number of minutes

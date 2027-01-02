@@ -6,7 +6,7 @@ from datetime import timedelta
 from typing import Final
 
 DOMAIN: Final = "medication"
-VERSION: Final = "1.1.3"
+VERSION: Final = "1.1.4"
 
 # A person (or a pet): one config entry.
 CONF_KIND: Final = "kind"
