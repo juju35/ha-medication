@@ -293,3 +293,19 @@ async def test_a_pause_leaves_no_missed_dose_behind(hass, freezer):
     hass.config_entries.async_update_subentry(entry, subentry, data={**subentry.data, "paused": False})
     await hass.async_block_till_done()
     assert [d["status"] for d in entry.runtime_data.snapshot()["doses"] if d["date"] <= "2026-12-22"] == []
+
+
+@pytest.mark.parametrize(
+    ("start", "at", "check"),
+    [
+        ("2027-03-28T00:45:00Z", "01:50", "2027-03-28T01:01:00Z"),
+        ("2027-10-31T00:35:00Z", "02:40", "2027-10-31T01:10:00Z"),
+    ],
+)
+async def test_grace_tracks_elapsed_minutes_across_clock_changes(hass, freezer, start, at, check):
+    freezer.move_to(start)
+    manager = await setup(hass, person(medicine("Iron", IRON, times=[at])))
+    freezer.move_to(check)
+    async_fire_time_changed(hass, dt_util.utcnow())
+    await hass.async_block_till_done()
+    assert status(manager, f"{IRON}|{start[:10]}|{at}") == "due"
