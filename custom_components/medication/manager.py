@@ -186,29 +186,31 @@ class MedicationManager:
             slot
             for medicine in self.medicines.values()
             for slot in slots(medicine, first, last, tz)
-            if slot.due >= self._since[medicine.id] or slot.key in self._doses
+            if slot.due.timestamp() >= self._since[medicine.id].timestamp() or slot.key in self._doses
         ]
-        return sorted(found, key=lambda s: (s.due, self.medicines[s.medicine].name))
+        return sorted(found, key=lambda s: (s.due.timestamp(), self.medicines[s.medicine].name))
 
     @callback
     def _check(self, now: datetime) -> bool:
         """Report the doses that became due or missed since the last look; True when something was recorded."""
-        last = self._checked or now
-        if now - last > MAX_GAP:
+        last = dt_util.as_utc(self._checked or now)
+        current = dt_util.as_utc(now)
+        if current - last > MAX_GAP:
             # A long stop: the doses in between are not expected, rather than all reported missed.
             self._since = dict.fromkeys(self._since, now)
         # A clock set back starts again from now.
-        last = min(last, now)
+        last = min(last, current)
         self._checked = now
         changed = False
-        for slot in self._slots((last - self.grace).date(), now.date()):
+        for slot in self._slots(dt_util.as_local(last - self.grace).date(), now.date()):
             if slot.key in self._doses:
                 continue
-            if last - self.grace < slot.due <= now - self.grace:
+            due = dt_util.as_utc(slot.due)
+            if last - self.grace < due <= current - self.grace:
                 self._doses[slot.key] = {"status": STATUS_MISSED, "at": now.isoformat()}
                 self._fire(EVENT_MISSED, slot)
                 changed = True
-            elif last < slot.due <= now:
+            elif last < due <= current:
                 self._fire(EVENT_DUE, slot)
         if self._prune(now):
             changed = True
@@ -272,9 +274,10 @@ class MedicationManager:
         """The status of an expected dose."""
         if dose := self._doses.get(slot.key):
             return dose["status"]
-        if slot.due > now:
+        elapsed = dt_util.as_utc(now) - dt_util.as_utc(slot.due)
+        if elapsed < timedelta(0):
             return STATUS_LATER
-        return STATUS_DUE if slot.due > now - self.grace else STATUS_MISSED
+        return STATUS_DUE if elapsed < self.grace else STATUS_MISSED
 
     def today(self, now: datetime) -> list[tuple[Slot, str]]:
         """Today's doses and their status."""
@@ -402,7 +405,8 @@ class MedicationManager:
         for wanted in order:
             for slot in found:
                 # A second tap must not record tonight's dose: only one about to be due is taken ahead.
-                if self.status(slot, now) == wanted and (wanted != STATUS_LATER or slot.due - now <= EARLY):
+                early = dt_util.as_utc(slot.due) - dt_util.as_utc(now)
+                if self.status(slot, now) == wanted and (wanted != STATUS_LATER or early <= EARLY):
                     return slot.key
         raise _error("no_dose", medicine)
 
@@ -469,7 +473,8 @@ class MedicationManager:
         """A dose undone after its grace period is missed again, without a second event."""
         _, day, at = key.split("|")
         now = dt_util.now()
-        if due_at(date.fromisoformat(day), at, dt_util.get_default_time_zone()) <= now - self.grace:
+        due = due_at(date.fromisoformat(day), at, dt_util.get_default_time_zone())
+        if dt_util.as_utc(due) <= dt_util.as_utc(now) - self.grace:
             self._doses[key] = {"status": STATUS_MISSED, "at": now.isoformat()}
 
     def _give_back(self, medicine: Medicine, key: str) -> None:
